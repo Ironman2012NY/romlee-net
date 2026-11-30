@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, FileText, Youtube } from "lucide-react";
 import { POSTS, localizePost } from "@/data/blog";
 import { NAV, SITE } from "@/data/site";
-import { LANG_LABEL, TRACKS, coverForYoutubeId } from "@/data/tracks";
+import { LANG_LABEL, TRACKS, coverForYoutubeId, displaySongTitle } from "@/data/tracks";
 import { SiteShell } from "@/components/site-shell";
 import { TrackRow } from "@/components/track-row";
 import { YoutubeEmbed } from "@/components/youtube-embed";
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
 });
 
 // Most recent full videos on the channel when the RSS feed is unavailable.
-const recentVideoIds = ["KlvjPdkS8xs", "eNLWMLCXAeg", "a1K-o6DXN78", "nK8ASrLCSis", "k894z2QzuEc", "Bw3US7uj4t4"];
+const recentVideoIds = ["CCI2iThBkIg", "qi48LSYLUrM", "v8qF3tQo_ew", "SYwGFYltbwU", "KlvjPdkS8xs", "eNLWMLCXAeg"];
 
 const albumCopy = {
   en: { details: "15 songs · 63 minutes · Released 26 November 2026", lead: "Christmas songs in English, German, Polish and Spanish. Intimate ballads and dance versions, brought together with a wish for peace, happiness and togetherness.", listen: "Listen to the album", videos: "Christmas videos and lyrics" },
@@ -264,7 +264,7 @@ function Home() {
             {recentIds.map((id, index) => {
               const track = TRACKS.find(item => item.youtubeId === id);
               const entry = uploads.find(item => item.id === id);
-              const title = entry?.title.split(/\s+#/)[0].trim() || track?.title || id;
+              const title = track ? displaySongTitle(track, locale) : entry?.title.split(/\s+#/)[0].trim() || id;
               return (
                 <a key={id} href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer"
                   className="flex min-h-14 items-center gap-3 rounded-lg px-2 py-2 text-fg hover:bg-elevated">
