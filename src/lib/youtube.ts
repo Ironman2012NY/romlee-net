@@ -1,12 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { SITE } from "@/data/site";
+import { videosByViews, shortsByViews, YOUTUBE_VIDEO_SNAPSHOT_DATE } from "@/data/youtube-order";
 
 export type YtEntry = {
   id: string;
   title: string;
-  views: number;
+  views?: number;
   published: string;
   isShort: boolean;
+  observedAt?: string;
+  rounded?: boolean;
 };
 
 export type YtStats = {
@@ -24,28 +27,31 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36";
 
 /** Public channel snapshot. These are all-time channel figures, not Studio analytics. */
-export const YT_SNAPSHOT_DATE = "2026-11-27";
+export const YT_SNAPSHOT_DATE = "2026-11-30";
 export const YT_FLOOR = {
-  subscribers: 709_000,
-  videoCount: 149,
-  totalViews: 20_913_094,
+  subscribers: 716_000,
+  videoCount: 152,
+  totalViews: 21_939_298,
   viewsById: {
-    KBXOvQr3bAY: 7_305_701,
-    YTefIyKLBQA: 1_502_374,
-    sd_elh2GVhE: 1_911_040,
+    KBXOvQr3bAY: 7_306_201,
+    YTefIyKLBQA: 1_502_410,
+    sd_elh2GVhE: 2_132_381,
   } as Record<string, number>,
 };
 
-/** Artist-confirmed YouTube Studio screenshot, 27 November 2026. */
+/** Artist-confirmed YouTube Studio screenshot, 30 November 2026.
+ * Views and unique viewers retain the displayed million-value precision.
+ * These period figures must not be used as all-time public channel totals.
+ */
 export const YT_STUDIO = {
-  date: "2026-11-27",
-  periodStart: "2025-11-27",
-  periodEnd: "2026-11-26",
-  subscribers: 709_559,
-  views365: 21_100_000,
-  watchHours: 337_227.3,
-  uniqueViewers: 9_600_000,
-  views48: 722_153,
+  date: "2026-11-30",
+  periodStart: "2025-11-30",
+  periodEnd: "2026-11-29",
+  subscribers: 716_865,
+  views365: 22_100_000,
+  watchHours: 359_555.4,
+  uniqueViewers: 10_200_000,
+  views48: 534_536,
 } as const;
 
 // Existing named exports remain available to other pages.
@@ -53,22 +59,22 @@ export const YT_WATCH_HOURS = YT_STUDIO.watchHours;
 export const YT_STUDIO_VIEWS_365 = YT_STUDIO.views365;
 export const YT_STUDIO_DATE = YT_STUDIO.periodEnd;
 
-function validCount(n: number, fallback: number) {
-  return Number.isFinite(n) && n >= 0 ? n : fallback;
+function validCount(n: number | undefined, fallback: number) {
+  return typeof n === "number" && Number.isFinite(n) && n >= 0 ? n : fallback;
 }
 
 export function applyYoutubeFallbacks(stats: YtStats): YtStats {
-  const viewsById = { ...YT_FLOOR.viewsById };
-  for (const e of stats.entries) {
-    viewsById[e.id] = validCount(e.views, viewsById[e.id] ?? 0);
-  }
   return {
     ...stats,
     subscribers: validCount(stats.subscribers, YT_FLOOR.subscribers),
     videoCount: validCount(stats.videoCount, YT_FLOOR.videoCount),
     totalViews: validCount(stats.totalViews, YT_FLOOR.totalViews),
     channelStatsAt: stats.channelStatsAt || YT_SNAPSHOT_DATE,
-    entries: stats.entries.map((e) => ({ ...e, views: viewsById[e.id] ?? e.views })),
+    entries: stats.entries.map((e) => ({
+      ...e,
+      views: typeof e.views === "number" && Number.isFinite(e.views) && e.views >= 0
+        ? e.views : undefined,
+    })),
   };
 }
 
@@ -78,8 +84,26 @@ export function mergeYoutubeStats(prev: YtStats, next: YtStats): YtStats {
   const byId = new Map<string, YtEntry>();
   for (const e of [...a.entries, ...b.entries]) {
     const old = byId.get(e.id);
-    // A missing feed entry can be a fallback; a fetched entry is authoritative.
-    byId.set(e.id, old && !e.published ? old : e);
+    if (!old) {
+      byId.set(e.id, e);
+      continue;
+    }
+    const oldTime = Date.parse(old.observedAt ?? "") || 0;
+    const nextTime = Date.parse(e.observedAt ?? "") || 0;
+    // A dated local snapshot must not overwrite a later successful refresh.
+    const newer = oldTime > nextTime ? old : e;
+    const older = newer === old ? e : old;
+    const viewSource = newer.views != null ? newer : older;
+    byId.set(e.id, {
+      ...older,
+      ...newer,
+      title: newer.title === newer.id ? older.title : newer.title,
+      views: viewSource.views,
+      rounded: viewSource.rounded,
+      observedAt: viewSource.observedAt,
+      published: newer.published || older.published,
+      isShort: knownShortIds.has(e.id) || newer.isShort,
+    });
   }
   // Keep the last dated channel snapshot if a refresh fails. Counts may decrease
   // after YouTube corrections, so never replace a fresh result with a maximum.
@@ -126,22 +150,37 @@ function firstNumber(html: string, patterns: RegExp[]): number | null {
   return null;
 }
 
-function parseRss(xml: string): YtEntry[] {
+function decodeXml(value: string): string {
+  return value.replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, "$1")
+    .replace(/&#x([0-9a-f]+);|&#(\d+);|&(amp|quot|apos|lt|gt);/gi, (match, hex, dec, named) => {
+      if (hex || dec) {
+        const code = parseInt(hex || dec, hex ? 16 : 10);
+        return code <= 0x10ffff ? String.fromCodePoint(code) : match;
+      }
+      return ({ amp: "&", quot: '"', apos: "'", lt: "<", gt: ">" } as Record<string, string>)[named.toLowerCase()] ?? match;
+    });
+}
+
+const knownShortIds = new Set(shortsByViews.map(entry => entry.id));
+
+export function parseRss(xml: string, observedAt?: string): YtEntry[] {
   const entries: YtEntry[] = [];
   const blocks = xml.split("<entry>").slice(1);
   for (const block of blocks) {
     const id = block.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1];
-    const title = block.match(/<title>([^<]+)<\/title>/)?.[1];
+    const title = block.match(/<title>([\s\S]*?)<\/title>/)?.[1];
     const published = block.match(/<published>([^<]+)<\/published>/)?.[1] ?? "";
-    const views = Number(block.match(/views="(\d+)"/)?.[1] ?? 0);
+    const rawViews = block.match(/views="(\d+)"/)?.[1];
+    const views = rawViews == null ? undefined : Number(rawViews);
     const link = block.match(/<link rel="alternate" href="([^"]+)"/)?.[1] ?? "";
     if (!id || !title) continue;
     entries.push({
       id,
-      title: title.replace(/<!\[CDATA\[|\]\]>/g, "").trim(),
+      title: decodeXml(title).trim(),
       views,
       published,
-      isShort: link.includes("/shorts/"),
+      isShort: knownShortIds.has(id) || link.includes("/shorts/"),
+      observedAt,
     });
   }
   return entries;
@@ -176,7 +215,7 @@ export async function fetchYoutubeStats(): Promise<YtStats> {
     fetchText(`https://www.youtube.com/@RomLeeMusic/about`),
   ]);
 
-  const entries = rssXml ? parseRss(rssXml) : [];
+  const entries = rssXml ? parseRss(rssXml, fetchedAt) : [];
   const html = aboutHtml ?? "";
 
   const parsedSubscribers =
@@ -209,14 +248,19 @@ export async function fetchYoutubeStats(): Promise<YtStats> {
   const joined = parseJoined(html) ?? "2026-07-03";
 
   const known = new Set(entries.map((e) => e.id));
-  for (const [id, views] of Object.entries(YT_FLOOR.viewsById)) {
-    if (!known.has(id)) {
+  for (const item of [
+    ...videosByViews.map(entry => ({ ...entry, isShort: false })),
+    ...shortsByViews.map(entry => ({ ...entry, isShort: true })),
+  ]) {
+    if (!known.has(item.id)) {
       entries.push({
-        id,
-        title: id,
-        views,
-        published: "",
-        isShort: id === "YTefIyKLBQA",
+        id: item.id,
+        title: item.title,
+        views: item.views,
+        published: item.published ?? "",
+        isShort: item.isShort,
+        observedAt: item.observedAt ?? YOUTUBE_VIDEO_SNAPSHOT_DATE,
+        rounded: item.rounded,
       });
     }
   }
@@ -240,5 +284,7 @@ export const loadYoutubeStats = createServerFn({ method: "GET" }).handler(async 
 export function viewsFor(stats: YtStats | undefined, id: string): number | undefined {
   const live = stats?.entries.find((e) => e.id === id)?.views;
   if (live != null && Number.isFinite(live) && live >= 0) return live;
-  return YT_FLOOR.viewsById[id];
+  return videosByViews.find(entry => entry.id === id)?.views
+    ?? shortsByViews.find(entry => entry.id === id)?.views
+    ?? YT_FLOOR.viewsById[id];
 }

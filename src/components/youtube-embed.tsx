@@ -48,13 +48,28 @@ export function YoutubeEmbed({ videoId, title, views, short }: Props) {
     );
   }
 
+  // Verified 30 November 2026: one clip requires sign-in and this Short
+  // disallows embedding. Keep both accessible through their YouTube pages.
+  if (["MC-KltVZ2q4", "pBI2tbSMy3s"].includes(videoId)) {
+    const watch = ({ de: "Auf YouTube ansehen", pl: "Obejrzyj na YouTube", es: "Ver en YouTube", zh: "在 YouTube 上观看" } as Record<string, string>)[locale] ?? "Watch on YouTube";
+    return (
+      <a href={`https://www.youtube.com/${short ? "shorts/" : "watch?v="}${videoId}`} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl border border-border bg-surface">
+        <div className={`relative ${frame}`}>
+          <img src={poster} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+          <span className="absolute inset-0 flex items-center justify-center bg-bg/40"><Play className="size-10 text-fg" /></span>
+        </div>
+        <div className="px-4 py-3"><p className="text-sm text-fg">{title}</p><p className="mt-1 text-xs text-accent">{watch} ↗</p></div>
+      </a>
+    );
+  }
+
   const allowed = hydrated && youtube;
 
   if (!allowed) {
     return (
       <div className="overflow-hidden rounded-xl border border-border bg-surface">
         <div className={`relative ${frame}`}>
-          <img src={poster} alt="" className="absolute inset-0 size-full object-cover" />
+          <img src={poster} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-bg/50 p-6 text-center">
             <p className="max-w-sm text-sm text-fg">{title}</p>
             {views != null ? (

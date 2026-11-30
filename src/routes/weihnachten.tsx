@@ -17,6 +17,13 @@ function ChristmasPage() {
     <SiteShell>
       <PageHead title={copy.title} lead={copy.lead} />
       <main className="mx-auto max-w-6xl space-y-16 px-4 pb-20 sm:px-6">
+        <section>
+          <h2 className="font-display text-3xl">Christmas for You and Me</h2>
+          <div className="mt-6 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_16rem]">
+            <YoutubeEmbed videoId="qi48LSYLUrM" title="Christmas for You and Me · London" />
+            <YoutubeEmbed videoId="UcXYlUrd8xo" title="Christmas Is for You and Me · Short" short />
+          </div>
+        </section>
         <section className="grid items-start gap-8 md:grid-cols-2">
           <YoutubeEmbed videoId="sd_elh2GVhE" title="Christmas Is For All" />
           <div>

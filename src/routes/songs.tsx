@@ -11,6 +11,13 @@ const ORDER: Lang[] = ["de", "en", "es", "pl"];
 
 const RELEASES = [
   {
+    title: "Kropla (Jesteśmy oceanem)",
+    count: 1,
+    url: "https://www.youtube.com/watch?v=4czOZuGoNYU&list=OLAK5uy_lw8w-90CdgULi6gX-uYzpUCWTPRU6p-0o",
+    id: "4czOZuGoNYU",
+    english: "A Drop (We Are the Ocean)"
+  },
+  {
     "title": "Christmas For You and Me (4 Languages)",
     "count": 15,
     "url": "https://www.youtube.com/watch?v=OeDaUG1m9Sw&list=OLAK5uy_meZvH_gA2PLU0Gmtw3aRrMxI8U8y_nkpI",
