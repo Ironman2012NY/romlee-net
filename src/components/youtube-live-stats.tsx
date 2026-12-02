@@ -92,15 +92,17 @@ export function YoutubeLiveStats({
     day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Berlin",
   }).format(new Date(value.length === 10 ? `${value}T12:00:00Z` : value));
   const compact = new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 });
-  // The artist-confirmed Studio snapshot is the public-facing source of truth.
-  // Public channel totals have a different scope and must not overwrite it.
+  // Subscribers follow the current public channel. Studio period metrics retain
+  // their confirmed date and scope rather than being presented as live totals.
+  const channelSource = `${text.public} · ${stats.live ? text.updated : text.saved}: ${date(stats.channelStatsAt)}`;
+  const studioSource = `${text.studio} · ${text.snapshot}: ${date(YT_STUDIO.date)}`;
   if (variant === "summary") {
-    return <>{number.format(YT_STUDIO.subscribers)} {text.subscribers} · {compact.format(YT_STUDIO.views365)} {text.views}.</>;
+    return <>{number.format(stats.subscribers)} {text.subscribers} · {compact.format(YT_STUDIO.views365)} {text.views}.</>;
   }
   const items = [
-    { value: number.format(YT_STUDIO.subscribers), label: text.subscribers },
-    { value: compact.format(YT_STUDIO.views365), label: text.views },
-    { value: number.format(YT_STUDIO.watchHours), label: text.hours },
+    { value: number.format(stats.subscribers), label: text.subscribers, source: channelSource },
+    { value: compact.format(YT_STUDIO.views365), label: text.views, source: studioSource },
+    { value: number.format(YT_STUDIO.watchHours), label: text.hours, source: studioSource },
   ];
   const studioItems = [
     { value: compact.format(YT_STUDIO.uniqueViewers), label: text.viewers },
@@ -110,20 +112,20 @@ export function YoutubeLiveStats({
   return (
     <div className={cn("rounded-2xl border border-border", variant === "panel" ? "bg-surface p-5 sm:p-7" : "bg-bg/90 p-5 backdrop-blur-sm sm:p-7")}>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent">{text.studio}</p>
-        <p className="text-xs text-muted">
-          {text.snapshot} · <time dateTime={YT_STUDIO.date}>{date(YT_STUDIO.date)}</time>
-        </p>
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-accent">YouTube</p>
+        <p className="text-xs text-muted">@RomLeeMusic</p>
       </div>
       <dl className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
         {items.map((item) => (
           <div key={item.label} className="min-w-0">
             <dd className="font-sans text-3xl font-semibold leading-tight tracking-tight tabular-nums text-fg sm:text-[clamp(1.75rem,3vw,2.5rem)]">{item.value}</dd>
             <dt className="mt-1 text-sm text-muted">{item.label}</dt>
+            <dd className="mt-2 text-xs leading-relaxed text-muted">{item.source}</dd>
           </div>
         ))}
       </dl>
       <div className="mt-6 border-t border-border pt-5">
+        <p className="mb-4 text-xs text-muted">{studioSource}</p>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3">
           {studioItems.map((item) => (
             <div key={item.label} className="min-w-0">
@@ -137,7 +139,18 @@ export function YoutubeLiveStats({
           </div>
         </dl>
         <p className="mt-5 text-xs leading-relaxed text-muted">{text.period.replace("{start}", date(YT_STUDIO.periodStart)).replace("{end}", date(YT_STUDIO.periodEnd))}</p>
+        <p className="mt-3 text-xs leading-relaxed text-muted">
+          {channelSource} · {number.format(stats.totalViews)} {totalViewsLabels[locale] ?? totalViewsLabels.en}
+        </p>
       </div>
     </div>
   );
 }
+
+const totalViewsLabels: Record<string, string> = {
+  en: "all-time channel views",
+  de: "Gesamtaufrufe des Kanals",
+  pl: "łącznych wyświetleń kanału",
+  es: "visualizaciones totales del canal",
+  zh: "频道累计观看次数",
+};
