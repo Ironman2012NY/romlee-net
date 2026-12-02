@@ -27,15 +27,15 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36";
 
 /** Public channel snapshot. These are all-time channel figures, not Studio analytics. */
-export const YT_SNAPSHOT_DATE = "2026-11-30";
+export const YT_SNAPSHOT_DATE = "2026-12-02T13:35:51Z";
 export const YT_FLOOR = {
-  subscribers: 716_000,
-  videoCount: 152,
-  totalViews: 21_939_298,
+  subscribers: 724_000,
+  videoCount: 156,
+  totalViews: 22_346_879,
   viewsById: {
-    KBXOvQr3bAY: 7_306_201,
-    YTefIyKLBQA: 1_502_410,
-    sd_elh2GVhE: 2_132_381,
+    KBXOvQr3bAY: 7_306_560,
+    YTefIyKLBQA: 1_502_420,
+    sd_elh2GVhE: 2_201_500,
   } as Record<string, number>,
 };
 
@@ -163,7 +163,11 @@ function decodeXml(value: string): string {
 
 const knownShortIds = new Set(shortsByViews.map(entry => entry.id));
 
-export function parseRss(xml: string, observedAt?: string): YtEntry[] {
+export function parseYoutubeShortIds(html: string): Set<string> {
+  return new Set([...html.matchAll(/\/shorts\/([a-zA-Z0-9_-]{11})(?=["?\/])/g)].map(match => match[1]));
+}
+
+export function parseRss(xml: string, observedAt?: string, currentShortIds = new Set<string>()): YtEntry[] {
   const entries: YtEntry[] = [];
   const blocks = xml.split("<entry>").slice(1);
   for (const block of blocks) {
@@ -179,7 +183,7 @@ export function parseRss(xml: string, observedAt?: string): YtEntry[] {
       title: decodeXml(title).trim(),
       views,
       published,
-      isShort: knownShortIds.has(id) || link.includes("/shorts/"),
+      isShort: knownShortIds.has(id) || currentShortIds.has(id) || link.includes("/shorts/"),
       observedAt,
     });
   }
@@ -210,12 +214,13 @@ function parseJoined(html: string): string | null {
 
 export async function fetchYoutubeStats(): Promise<YtStats> {
   const fetchedAt = new Date().toISOString();
-  const [rssXml, aboutHtml] = await Promise.all([
+  const [rssXml, aboutHtml, shortsHtml] = await Promise.all([
     fetchText(`https://www.youtube.com/feeds/videos.xml?channel_id=${SITE.youtube.channelId}`),
     fetchText(`https://www.youtube.com/@RomLeeMusic/about`),
+    fetchText(`https://www.youtube.com/@RomLeeMusic/shorts`),
   ]);
 
-  const entries = rssXml ? parseRss(rssXml, fetchedAt) : [];
+  const entries = rssXml ? parseRss(rssXml, fetchedAt, parseYoutubeShortIds(shortsHtml ?? "")) : [];
   const html = aboutHtml ?? "";
 
   const parsedSubscribers =
