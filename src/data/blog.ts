@@ -16,6 +16,20 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "rom-lee-zwischenbilanz-2026",
+    title: "Rom Lee 2026 – Mit 64 noch einmal Newcomer",
+    dateLabel: "3. Dezember 2026",
+    excerpt: "22,5 Millionen Aufrufe auf YouTube und Spotify-Hörerinnen und -Hörer in 59 Ländern. Eine persönliche Zwischenbilanz.",
+    paragraphs: [
+      "Als Jugendlicher habe ich schon Lieder geschrieben, die damals in der Schublade geblieben sind. Jahrzehnte später veröffentliche ich unter dem Namen Rom Lee meine eigenen Songs. Mit 64 noch einmal als Newcomer anzufangen und zu erleben, dass Menschen in so vielen Ländern meine Musik hören, bedeutet mir viel.",
+      "YouTube Studio weist in der Ansicht Gesamtreichweite vom 2. Dezember 2025 bis zum 1. Dezember 2026 rund 22,5 Millionen Aufrufe, 10,5 Millionen einzelne Zuschauerinnen und Zuschauer sowie 366.753,8 Stunden Wiedergabezeit aus. Am 3. Dezember zeigte die Echtzeitansicht 726.418 Abonnenten und 333.637 Aufrufe in den vorangegangenen 48 Stunden.",
+      "Zu den Ländern, aus denen meine Videos aufgerufen wurden, gehören die USA mit rund 230.000 Aufrufen, die Ukraine mit rund 201.000, Südkorea mit rund 11.000 und Costa Rica mit rund 6.000. Aus Russland kamen 331 Aufrufe, aus Taiwan 79 und aus Hongkong 78. Hinter jeder dieser Zahlen stehen Menschen, die sich Zeit zum Zuhören genommen haben.",
+      "Spotify Wrapped for Artists 2026 zählt 21.700 Hörerinnen und Hörer in 59 Ländern, 78.900 Streams und 3.910 Hörstunden.",
+      "Einige meiner Lieder erzählen dieselbe Geschichte in verschiedenen Sprachen. In We Are the Ocean und der polnischen Fassung Kropla (jesteśmy oceanem) geht es darum, was wir füreinander tun können. Mit Christmas Is For All singe ich auf Englisch, Deutsch, Polnisch und Spanisch über ein Fest, das Menschen zusammenbringen kann.",
+      "Ich möchte weiter schreiben, singen und in meinem eigenen Tempo veröffentlichen. Danke an alle, die zugehört, ein Lied weitergeschickt haben oder wiedergekommen sind. – Rom Lee",
+    ],
+  },
+  {
     slug: "we-are-the-ocean",
     title: "We Are the Ocean – Gemeinsam können wir die Welt verändern",
     dateLabel: "18. November 2026",
