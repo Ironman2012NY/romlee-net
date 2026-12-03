@@ -21,9 +21,34 @@ export const Route = createFileRoute("/")({
   staleTime: 0,
   head: () => ({
     meta: [
-      { title: SITE.shareText },
-      { name: "description", content: SITE.shareText },
+            { title: "Rom Lee Music | Official Website of Singer-Songwriter Rom Lee" },
+      { name: "description", content: "Official website of independent singer-songwriter Rom Lee (Roman Leischik). Explore his original songs, music videos, lyrics and releases on YouTube and Spotify." },
+      {
+        "script:ld+json": {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://www.romleemusic.com/#website",
+              url: "https://www.romleemusic.com/",
+              name: "Rom Lee Music",
+              alternateName: "RomLeeMusic",
+              publisher: { "@id": "https://www.romleemusic.com/#rom-lee" },
+            },
+            {
+              "@type": "Person",
+              "@id": "https://www.romleemusic.com/#rom-lee",
+              name: "Rom Lee",
+              alternateName: "Roman Leischik",
+              jobTitle: "Singer-songwriter",
+              url: "https://www.romleemusic.com/",
+              sameAs: [SITE.youtube.url, SITE.spotify.url],
+            },
+          ],
+        },
+      },
     ],
+    links: [{ rel: "canonical", href: "https://www.romleemusic.com/" }],
   }),
   component: Home,
 });
