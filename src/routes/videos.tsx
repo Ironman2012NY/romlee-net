@@ -120,7 +120,8 @@ function VideosPage() {
             controls
             playsInline
             preload="metadata"
-            src="/videos/christmas-for-all-exclusive.mp4"
+            poster="/videos/christmas-for-all-exclusive-poster.jpg"
+            src="/videos/christmas-for-all-exclusive.mp4#t=1"
           />
         </section>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
