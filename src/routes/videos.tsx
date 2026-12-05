@@ -104,6 +104,25 @@ function VideosPage() {
     <SiteShell>
       <PageHead kicker="YouTube" title={copy.videos} lead={copy.lead} />
       <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <section aria-labelledby="christmas-for-all-exclusive" className="mb-10 max-w-3xl">
+          <p className="mb-2 text-sm font-medium text-accent">
+            {locale === "de" ? "Empfohlenes Video" : locale === "pl" ? "Polecany teledysk" : locale === "es" ? "Vídeo recomendado" : "Featured video"}
+          </p>
+          <h2 id="christmas-for-all-exclusive" className="font-display text-2xl text-fg">
+            Christmas for All
+          </h2>
+          <p className="mb-3 mt-1 text-sm text-muted">
+            {locale === "de" ? "Überarbeitete Fassung · exklusiv auf romleemusic.com" : locale === "pl" ? "Nowa wersja · tylko na romleemusic.com" : locale === "es" ? "Versión revisada · exclusiva en romleemusic.com" : "Revised edition · exclusive to romleemusic.com"}
+          </p>
+          <video
+            aria-labelledby="christmas-for-all-exclusive"
+            className="aspect-video w-full rounded-lg bg-black"
+            controls
+            playsInline
+            preload="metadata"
+            src="/videos/christmas-for-all-exclusive.mp4"
+          />
+        </section>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2" role="group" aria-label={copy.videos}>
             {tabs.map(([id, label]) => (
