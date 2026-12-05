@@ -22,9 +22,9 @@ export const POSTS: BlogPost[] = [
     dateLabel: "5. Dezember 2026",
     cover: "/api/yt-thumb/hV2MIQM3H8o",
     youtubeId: "hV2MIQM3H8o",
-    excerpt: "Die deutsche Fassung ist erschienen. Die polnische und die englische Fassung wurden zusammen rund 750.000 Mal angesehen.",
+    excerpt: "Die deutsche Fassung ist erschienen. Die polnische und die englische Fassung wurden zusammen rund 850.000 Mal angesehen.",
     paragraphs: [
-      "Mein Lied „Danke (an die Mächtigen)“ ist jetzt auch auf Deutsch erschienen. Die polnische Fassung „Dziękujemy“ und die englische Fassung „Thank You“ wurden zusammen bereits rund 750.000 Mal angesehen. Danke an alle, die zugehört und das Lied weitergegeben haben.",
+      "Mein Lied „Danke (an die Mächtigen)“ ist jetzt auch auf Deutsch erschienen. Die polnische Fassung „Dziękujemy“ und die englische Fassung „Thank You“ wurden zusammen bereits rund 850.000 Mal angesehen. Danke an alle, die zugehört und das Lied weitergegeben haben.",
       "Am Ende geht es darum, zusammenzustehen und sich gegenseitig zu helfen. Aus einzelnen Tropfen können Wellen werden, und aus vielen Wellen ein Ozean.",
     ],
     extra: [{ heading: "Deutscher Liedtext", body: DANKE_LYRICS }],
