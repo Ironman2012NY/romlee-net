@@ -39,19 +39,19 @@ export const YT_FLOOR = {
   } as Record<string, number>,
 };
 
-/** Artist-confirmed YouTube Studio screenshot, 3 December 2026.
+/** Artist-confirmed YouTube Studio screenshot, 5 December 2026.
  * Views and unique viewers retain the displayed million-value precision.
  * These period figures must not be used as all-time public channel totals.
  */
 export const YT_STUDIO = {
-  date: "2026-12-03",
-  periodStart: "2025-12-02",
-  periodEnd: "2026-12-01",
-  subscribers: 726_418,
-  views365: 22_500_000,
-  watchHours: 366_753.8,
-  uniqueViewers: 10_500_000,
-  views48: 333_637,
+  date: "2026-12-05",
+  periodStart: "2025-12-04",
+  periodEnd: "2026-12-03",
+  subscribers: 737_027,
+  views365: 22_800_000,
+  watchHours: 372_351.8,
+  uniqueViewers: 10_600_000,
+  views48: 290_500,
 } as const;
 
 // Existing named exports remain available to other pages.

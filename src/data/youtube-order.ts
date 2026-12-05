@@ -5,6 +5,9 @@ export type YtAlbum = { title: string; id: string; tracks: { id: string; title: 
  * Per-video observation dates identify the source of each count; unavailable watch metadata is not invented. */
 export const YOUTUBE_VIDEO_SNAPSHOT_DATE = "2026-11-30";
 export const videosByViews: YtItem[] = [
+  {"id": "hV2MIQM3H8o", "title": "Danke (an die Mächtigen) – The World Has Gone Mad", "views": 9524, "published": "2026-12-03T21:56:54+00:00", "observedAt": "2026-12-05T08:46:59+00:00"},
+  {"id": "jq1-2hPgKys", "title": "We Are the Ocean (Dance Remix)", "views": 226, "published": "2026-12-03T21:38:12+00:00", "observedAt": "2026-12-05T08:46:59+00:00"},
+  {"id": "reT_eWNNjW4", "title": "Święta – To my jesteśmy aniołami", "views": 11172, "published": "2026-12-03T21:16:47+00:00", "observedAt": "2026-12-05T08:46:59+00:00"},
   {"id": "KBXOvQr3bAY", "title": "Rom Lee - Love and Peace", "views": 7306560, "published": "2026-08-14T00:02:41+00:00", "observedAt": "2026-12-02T13:35:51Z"},
   {"id": "sd_elh2GVhE", "title": "Christmas For All", "views": 2201500, "published": "2026-10-31T23:42:31+00:00", "observedAt": "2026-12-02T13:35:51Z"},
   {"id": "XxG2R3tZfp8", "title": "We are the Ocean", "views": 1650514, "published": "2026-11-06T06:58:42+00:00", "observedAt": "2026-12-02T13:35:51Z"},
@@ -60,6 +63,7 @@ export const videosByViews: YtItem[] = [
 ];
 
 export const shortsByViews: YtItem[] = [
+  {"id": "Cy8s8jjoRNM", "title": "We Are the Ocean (Dance Remix) – Short", "views": 1093, "published": "2026-12-03T21:45:06+00:00", "observedAt": "2026-12-05T08:46:59+00:00"},
   {"id": "khQVEwoRvU8", "title": "#navidad #romlee #romleemusic #christmas", "published": "2026-12-01T17:02:53+00:00", "views": 1050, "observedAt": "2026-12-02T13:35:51Z"},
   {"id": "rMaX6nXXEcc", "title": "#romleemusic #christmas #music #navidad #dance", "published": "2026-12-01T14:44:46+00:00", "views": 1278, "observedAt": "2026-12-02T13:35:51Z"},
   {"id": "dBexkRsmtpA", "title": "#christmas #romleemusic #romlee #navidad #dance", "published": "2026-12-01T13:06:56+00:00", "views": 1125, "observedAt": "2026-12-02T13:35:51Z"},

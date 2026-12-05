@@ -1,3 +1,4 @@
+import { DANKE_LYRICS } from "./original-lyrics";
 import { CHRISTMAS_LYRICS, OCEAN_LYRICS, THANK_YOU_LYRICS } from "./featured-lyrics";
 
 export type BlogPost = {
@@ -15,6 +16,19 @@ export type BlogPost = {
 };
 
 export const POSTS: BlogPost[] = [
+  {
+    slug: "danke-an-die-maechtigen",
+    title: "Danke (an die Mächtigen) – jetzt auch auf Deutsch",
+    dateLabel: "5. Dezember 2026",
+    cover: "/api/yt-thumb/hV2MIQM3H8o",
+    youtubeId: "hV2MIQM3H8o",
+    excerpt: "Die deutsche Fassung ist erschienen. Die polnische und die englische Fassung wurden zusammen rund 750.000 Mal angesehen.",
+    paragraphs: [
+      "Mein Lied „Danke (an die Mächtigen)“ ist jetzt auch auf Deutsch erschienen. Die polnische Fassung „Dziękujemy“ und die englische Fassung „Thank You“ wurden zusammen bereits rund 750.000 Mal angesehen. Danke an alle, die zugehört und das Lied weitergegeben haben.",
+      "Am Ende geht es darum, zusammenzustehen und sich gegenseitig zu helfen. Aus einzelnen Tropfen können Wellen werden, und aus vielen Wellen ein Ozean.",
+    ],
+    extra: [{ heading: "Deutscher Liedtext", body: DANKE_LYRICS }],
+  },
   {
     slug: "rom-lee-zwischenbilanz-2026",
     title: "Rom Lee 2026 – Mit 64 noch einmal Newcomer",
