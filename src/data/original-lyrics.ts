@@ -371,54 +371,7 @@ Bo ty jesteś bez końca`,
     title: "Thank You (To Those in Power)",
     lang: "en",
     youtubeId: "6sd7QXLOTmI",
-    text: `When I look at the world today
-I see how dark it's become
-They climb up high and forget us
-And things keep getting worse each day
-And those above are singing: Thank you
-Thank you, thank you, thank you, thank you
-Thank you thank you
-
-In the West, someone's lost their mind
-In the East, someone's gone mad
-And we must go on living here between them
-And we just watch and see what happens next
-They keep on playing with our whole world
-They don't see the common folk
-
-Thank you,Thank you, thank you
-Thank you, thank you, thank you
-
-A cold wind howls across the land
-And carries all our words away
-But no one hears the words we say
-And all our fears return again
-
-We don't know what the day will bring
-The wind sings: Oh, thank you
-Thank you, thank you, thank you, thank you
-Thank you thank you
-
-Now speculation rules the world
-And only money seems to count
-They never see what we all need
-The common people pay the price
-
-The people keep the whole world alive
-Up above they keep singing: Thank you
-Thank you, thank you
-Thank you, thank you, thank you
-
-I'm just a little drop of rain
-And you are just a little drop like me
-And together we can make a wave
-And from our many waves an ocean grows
-
-Let's stand together, side by side
-And together we sing: Thank you
-Thank you, thank you, Thank you
-Thank you, thank you, thank you
-Thank you thank you,`,
+    text: "When I look at the world today,\nI see how dark it's become.\nThey climb up high and forget us,\nAnd things keep getting worse each day.\nAnd those above are singing: Thank you, thank you.\nThank you, thank you, thank you, thank you, thank you\n\nIn the West, someone's lost their mind,\nIn the East, someone's gone mad.\nAnd we must go on living here between them,\nAnd we just watch and see what happens next.\nThey keep on playing with our whole world,\nThey don't see the common folk.\nThank you, thank you, thank you, thank you, thank you\n\nA cold wind howls across the land,\nAnd carries all our words away.\nBut no one hears the words we say,\nAnd all our fears return again.\nWe don't know what the day will bring,\nThe wind sings: Oh, thank you, thank you.\nThank you, thank you, thank you, thank you, thank you.\n\nNow speculation rules the world,\nAnd only money seems to count.\nThey never see what we all need,\nThe common people pay the price.\nThe people keep the whole world alive,\nUp above they keep singing: Thank you,\nThank you, thank you, thank you, thank you, thank you.\n\nI'm just a little drop of rain,\nAnd you are just a little drop like me.\nAnd together we can make a wave,\nAnd from our many waves an ocean grows.\nLet's stand together, side by side,\nAnd together we sing: Thank you\nThank you, thank you, thank you, thank you, thank you",
   },
   {
     slug: "wir-sind-die-engel-koeln",
