@@ -22,6 +22,7 @@ function BlogIndex() {
                 key={post.slug}
                 to="/blog/$slug"
                 params={{ slug: post.slug }}
+                search={locale === "en" ? undefined : { lang: locale }}
                 className="overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong"
               >
                 {post.cover ? (

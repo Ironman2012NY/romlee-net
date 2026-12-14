@@ -11,22 +11,25 @@ import { useLiveYoutube, YoutubeLiveStats } from "@/components/youtube-live-stat
 import { PlaylistTiles } from "@/components/playlist-tiles";
 import { useT } from "@/components/lang-switch";
 import { useLocale } from "@/lib/locale";
+import { videosByViews } from "@/data/youtube-order";
 import { homeCopy } from "@/data/home-copy";
 import { fetchYoutubeStats, viewsFor, YT_FLOOR, type YtStats } from "@/lib/youtube";
 import { formatNumber, formatViews } from "@/lib/utils";
-import { WaterSeo, WATER_SEO } from "@/components/water-seo";
+import { ChristmasFeature } from "@/components/christmas-film";
+import { christmasFilm, christmasVideoSchema } from "@/data/christmas-film";
 
 export const Route = createFileRoute("/")({
   loader: async () => ({ yt: await fetchYoutubeStats() }),
   staleTime: 0,
   head: () => ({
     meta: [
-            { title: "Rom Lee Music | Official Website of Singer-Songwriter Rom Lee" },
-      { name: "description", content: "Official website of independent singer-songwriter Rom Lee (Roman Leischik). Explore his original songs, music videos, lyrics and releases on YouTube and Spotify." },
+      { title: "Rom Lee Music | Christmas Is for Us All (Cinematic Version)" },
+      { name: "description", content: christmasFilm.description },
       {
         "script:ld+json": {
           "@context": "https://schema.org",
           "@graph": [
+            christmasVideoSchema,
             {
               "@type": "WebSite",
               "@id": "https://www.romleemusic.com/#website",
@@ -54,7 +57,7 @@ export const Route = createFileRoute("/")({
 });
 
 // Most recent full videos on the channel when the RSS feed is unavailable.
-const recentVideoIds = ["CCI2iThBkIg", "qi48LSYLUrM", "v8qF3tQo_ew", "SYwGFYltbwU", "KlvjPdkS8xs", "eNLWMLCXAeg"];
+const recentVideoIds = ["conJdGsfSGo", "AZLx9Ru9KAc", "-SXlGGOwBUg", "hV2MIQM3H8o", "jq1-2hPgKys", "reT_eWNNjW4"];
 
 const albumCopy = {
   en: { details: "15 songs · 63 minutes · Released 26 November 2026", lead: "Christmas songs in English, German, Polish and Spanish. Intimate ballads and dance versions, brought together with a wish for peace, happiness and togetherness.", listen: "Listen to the album", videos: "Christmas videos and lyrics" },
@@ -81,54 +84,10 @@ function Home() {
 
   return (
     <SiteShell solidHeader>
-      <WaterSeo />
-      <section className="relative overflow-hidden">
-        <div className="relative min-h-[75dvh] overflow-hidden">
-        <img
-          src="/images/fotos/hero-portocolom.jpg"
-          alt=""
-          className="pointer-events-none absolute inset-0 size-full object-cover"
-          fetchPriority="high"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/80 via-bg/25 to-transparent" />
-        <div className="relative mx-auto flex min-h-[75dvh] max-w-6xl flex-col justify-end px-4 pb-12 pt-44 sm:px-6 sm:pb-16">
-          <p className="text-xs uppercase tracking-[0.22em] text-accent">{SITE.brand}</p>
-          <h1 className="mt-3 font-display text-5xl leading-[0.95] tracking-tight text-fg sm:text-7xl">
-            {SITE.name}
-          </h1>
-          <p className="mt-2 text-base text-muted sm:text-lg">({SITE.alsoAs})</p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-fg/90 sm:text-lg">
-            {SITE.tagline}
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link
-              to="/videos"
-              className="inline-flex min-h-11 items-center gap-2 rounded-md bg-fg px-5 text-sm font-medium text-accent-fg"
-            >
-              {copy.watchVideos}
-              <ArrowRight className="size-4" />
-            </Link>
-            <Link
-              to="/songs"
-              className="inline-flex min-h-11 items-center rounded-md border border-border-strong px-5 text-sm text-fg"
-            >
-              {copy.nav["/songs"]}
-            </Link>
-            <a
-              href={SITE.youtube.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-md border border-border-strong px-5 text-sm text-fg"
-            >
-              {copy.youtubeChannel}
-            </a>
-          </div>
-        </div>
-        </div>
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-          <YoutubeLiveStats stats={yt} variant="panel" />
-        </div>
-      </section>
+      <ChristmasFeature />
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        <YoutubeLiveStats stats={yt} variant="panel" />
+      </div>
 
       <section className="border-t border-border bg-surface">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12">
@@ -174,6 +133,7 @@ function Home() {
                 key={post.slug}
                 to="/blog/$slug"
                 params={{ slug: post.slug }}
+                search={locale === "en" ? undefined : { lang: locale }}
                 className="group overflow-hidden rounded-xl border border-border bg-elevated"
               >
                 {post.cover ? (
@@ -268,9 +228,9 @@ function Home() {
           <h2 className="mt-2 font-display text-3xl tracking-tight text-fg">Love and Peace</h2>
           <p className="mt-3 mb-6 max-w-xl text-sm leading-relaxed text-muted">
             {home.loveLead
-              .replace("{video}", formatNumber(loveViews))
-              .replace("{short}", formatNumber(shortViews))
-              .replace("{sum}", formatViews(loveViews + shortViews))}
+              .replace("{video}", formatNumber(loveViews, locale))
+              .replace("{short}", formatNumber(shortViews, locale))
+              .replace("{sum}", formatViews(loveViews + shortViews, locale))}
           </p>
           <div className="grid gap-4 sm:grid-cols-[1fr_11rem] sm:items-start">
             <YoutubeEmbed videoId="KBXOvQr3bAY" title="Love and Peace" views={loveViews} />
@@ -289,7 +249,8 @@ function Home() {
             {recentIds.map((id, index) => {
               const track = TRACKS.find(item => item.youtubeId === id);
               const entry = uploads.find(item => item.id === id);
-              const title = track ? displaySongTitle(track, locale) : entry?.title.split(/\s+#/)[0].trim() || id;
+              const title = track ? displaySongTitle(track, locale)
+                : videosByViews.find(video => video.id === id)?.title || entry?.title.split(/\s+#/)[0].trim() || id;
               return (
                 <a key={id} href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer"
                   className="flex min-h-14 items-center gap-3 rounded-lg px-2 py-2 text-fg hover:bg-elevated">

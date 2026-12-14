@@ -41,7 +41,7 @@ export function YoutubeEmbed({ videoId, title, views, short }: Props) {
         <div className="flex items-start justify-between gap-3 px-4 py-3">
           <p className="text-sm text-fg">{title}</p>
           {views != null ? (
-            <p className="shrink-0 text-xs tabular-nums text-muted">{formatViews(views)}</p>
+            <p className="shrink-0 text-xs tabular-nums text-muted">{formatViews(views, locale)}</p>
           ) : null}
         </div>
       </div>
@@ -73,7 +73,7 @@ export function YoutubeEmbed({ videoId, title, views, short }: Props) {
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-bg/50 p-6 text-center">
             <p className="max-w-sm text-sm text-fg">{title}</p>
             {views != null ? (
-              <p className="text-xs tabular-nums text-muted">{formatViews(views)}</p>
+              <p className="text-xs tabular-nums text-muted">{formatViews(views, locale)}</p>
             ) : null}
             <button
               type="button"
@@ -105,7 +105,7 @@ export function YoutubeEmbed({ videoId, title, views, short }: Props) {
       <div className="flex items-start justify-between gap-3 px-4 py-3">
         <p className="text-sm text-fg">{title}</p>
         {views != null ? (
-          <p className="shrink-0 text-xs tabular-nums text-muted">{formatViews(views)}</p>
+          <p className="shrink-0 text-xs tabular-nums text-muted">{formatViews(views, locale)}</p>
         ) : null}
       </div>
     </div>

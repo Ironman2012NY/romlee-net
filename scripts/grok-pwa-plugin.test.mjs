@@ -58,6 +58,17 @@ test("does not duplicate grok:app_id", () => {
   assert.equal(twice.split('property="grok:app_id"').length - 1, 1);
 });
 
+test("a featured film keeps its own share preview alongside PWA tags", () => {
+  const card = '<meta property="og:title" content="Winter" data-page-card="featured">' +
+    '<meta property="og:image" content="https://example.org/film.jpg">';
+  const source = `<html><head>${card}</head><body></body></html>`;
+  const result = injectGrokPwaHead(source, { host: "example.org", site: { title: "General" } });
+  assert.ok(result.includes(card));
+  assert.equal(result.match(/property="og:title"/g)?.length, 1);
+  assert.equal(result.match(/property="og:image"/g)?.length, 1);
+  assert.match(result, /rel="manifest"/);
+});
+
 test("omits x:creator tags without both creator values", () => {
   assert.deepEqual(grokXCreatorHeadTags("", "42"), []);
   assert.deepEqual(grokXCreatorHeadTags("@alice", ""), []);

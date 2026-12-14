@@ -1,3 +1,4 @@
+import { christmasFilm, christmasStory } from "@/data/christmas-film";
 import { DANKE_LYRICS } from "./original-lyrics";
 import { CHRISTMAS_LYRICS, OCEAN_LYRICS, THANK_YOU_LYRICS } from "./featured-lyrics";
 
@@ -16,6 +17,15 @@ export type BlogPost = {
 };
 
 export const POSTS: BlogPost[] = [
+  {
+    slug: christmasFilm.slug,
+    title: christmasStory.de.title,
+    excerpt: christmasStory.de.excerpt,
+    dateLabel: christmasStory.de.dateLabel,
+    paragraphs: christmasStory.de.paragraphs,
+    cover: christmasFilm.cover,
+    youtubeId: christmasFilm.id,
+  },
   {
     slug: "danke-an-die-maechtigen",
     title: "Danke (an die Mächtigen) – jetzt auch auf Deutsch",

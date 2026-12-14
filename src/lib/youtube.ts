@@ -27,31 +27,34 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36";
 
 /** Public channel snapshot. These are all-time channel figures, not Studio analytics. */
-export const YT_SNAPSHOT_DATE = "2026-12-02T13:35:51Z";
+export const YT_SNAPSHOT_DATE = SITE.youtube.snapshotAt;
 export const YT_FLOOR = {
-  subscribers: 724_000,
-  videoCount: 156,
-  totalViews: 22_346_879,
-  viewsById: {
-    KBXOvQr3bAY: 7_306_560,
-    YTefIyKLBQA: 1_502_420,
-    sd_elh2GVhE: 2_201_500,
-  } as Record<string, number>,
+  subscribers: SITE.youtube.subscribersFallback,
+  videoCount: SITE.youtube.videoCount,
+  totalViews: SITE.youtube.viewsFallback,
+  viewsById: Object.fromEntries([...videosByViews, ...shortsByViews].map(({ id, views }) => [id, views])),
 };
 
-/** Artist-confirmed YouTube Studio screenshot, 5 December 2026.
+/** Artist-confirmed YouTube Studio snapshots. Subscriber comparisons use the
+ * exact counts from Studio on both dates, never the rounded public counter.
  * Views and unique viewers retain the displayed million-value precision.
  * These period figures must not be used as all-time public channel totals.
  */
 export const YT_STUDIO = {
-  date: "2026-12-05",
-  periodStart: "2025-12-04",
-  periodEnd: "2026-12-03",
-  subscribers: 737_027,
-  views365: 22_800_000,
-  watchHours: 372_351.8,
-  uniqueViewers: 10_600_000,
-  views48: 290_500,
+  previous: { date: "2026-12-05", subscribers: 737_027 },
+  date: "2026-12-14",
+  periodStart: "2025-12-14",
+  periodEnd: "2026-12-13",
+  subscribers: 763_513,
+  views365: 23_900_000,
+  watchHours: 391_204.5,
+  uniqueViewers: 11_000_000,
+  views48: 224_321,
+  top48: [
+    { id: "XxG2R3tZfp8", title: "We Are the Ocean", views: 70_435 },
+    { id: "reT_eWNNjW4", title: "Święta – To my jesteśmy aniołami", views: 51_048 },
+    { id: "-SXlGGOwBUg", title: "Christmas Is for Us All", views: 48_353 },
+  ],
 } as const;
 
 // Existing named exports remain available to other pages.
@@ -289,7 +292,5 @@ export const loadYoutubeStats = createServerFn({ method: "GET" }).handler(async 
 export function viewsFor(stats: YtStats | undefined, id: string): number | undefined {
   const live = stats?.entries.find((e) => e.id === id)?.views;
   if (live != null && Number.isFinite(live) && live >= 0) return live;
-  return videosByViews.find(entry => entry.id === id)?.views
-    ?? shortsByViews.find(entry => entry.id === id)?.views
-    ?? YT_FLOOR.viewsById[id];
+  return YT_FLOOR.viewsById[id];
 }

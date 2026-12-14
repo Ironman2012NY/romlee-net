@@ -1,3 +1,4 @@
+import { christmasFilm, christmasStory } from "@/data/christmas-film";
 import type { Locale } from "@/lib/locale";
 import type { BlogPost } from "@/data/blog";
 import { WATER_MORE, LOVE_MORE, HOSPIZ_MORE, NIGHTS_MORE, FIRST_LOVE_MORE } from "@/data/blog-bodies";
@@ -622,6 +623,7 @@ const STAND_UP: Partial<Record<Locale, BlogText>> = {
 };
 
 export const BLOG_I18N: Record<string, Partial<Record<Locale, BlogText>>> = {
+  [christmasFilm.slug]: christmasStory,
   "we-are-the-ocean": {
   "en": {
     "title": "We Are the Ocean – Together We Can Change the World",

@@ -1,4 +1,6 @@
-import { danceClips } from "@/data/christmas";
+import { ChristmasFilmPlayer, ChristmasLetter } from "@/components/christmas-film";
+import { christmasFilm, christmasVideoSchema } from "@/data/christmas-film";
+import { christmasCopy, danceClips } from "@/data/christmas";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { getPost, localizePost } from "@/data/blog";
@@ -16,6 +18,16 @@ export const Route = createFileRoute("/blog/$slug")({
     return { post };
   },
   head: ({ params }) => {
+    if (params.slug === christmasFilm.slug) {
+      return {
+        meta: [
+          { title: "Christmas Is for Us All (Cinematic Version) | Rom Lee Music" },
+          { name: "description", content: christmasFilm.description },
+          { "script:ld+json": { "@context": "https://schema.org", ...christmasVideoSchema } },
+        ],
+        links: [{ rel: "canonical", href: `https://www.romleemusic.com/blog/${christmasFilm.slug}` }],
+      };
+    }
     if (params.slug !== "water-keep-it-for-tomorrow") return {};
     return {
       meta: [
@@ -33,13 +45,15 @@ function BlogPostPage() {
   const locale = useLocale((s) => s.locale);
   const copy = useT();
   const post = localizePost(raw, locale);
+  const isGreeting = post.slug === christmasFilm.slug;
 
   return (
     <SiteShell>
       {post.slug === "water-keep-it-for-tomorrow" ? <WaterSeo /> : null}
-      <article className="mx-auto max-w-3xl px-4 pb-20 pt-28 sm:px-6 sm:pt-32">
+      <article className="mx-auto max-w-3xl px-4 pb-20 pt-32 sm:px-6 sm:pt-44">
         <Link
           to="/blog"
+          search={locale === "en" ? undefined : { lang: locale }}
           className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-fg"
         >
           <ArrowLeft className="size-4" />
@@ -105,12 +119,17 @@ function BlogPostPage() {
             {post.coverCaption}
           </p>
         ) : null}
-        {post.youtubeId ? (
+        {isGreeting ? (
+          <div className="mt-5">
+            <p className="mb-4 text-base text-[#ecc28b]" lang="en">{christmasFilm.title} · {christmasFilm.version}</p>
+            <ChristmasFilmPlayer />
+          </div>
+        ) : post.youtubeId ? (
           <div className="mt-10">
             <YoutubeEmbed videoId={post.youtubeId} title={post.title} />
           </div>
         ) : null}
-        {post.paragraphs.length ? (
+        {isGreeting ? <ChristmasLetter paragraphs={post.paragraphs} /> : post.paragraphs.length ? (
           <div className="mt-10 space-y-5 text-base leading-relaxed text-muted">
             {post.paragraphs.map((p) => (
               <p key={p.slice(0, 48)}>{p}</p>
@@ -133,8 +152,8 @@ function BlogPostPage() {
             <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-muted">{block.body}</p>
           </section>
         ))}
-        {["christmas-for-all", "christmas-dance", "weihnachten-wir-sind-die-engel"].includes(post.slug) && (
-          <Link to="/weihnachten" className="mt-10 inline-flex min-h-11 items-center text-accent underline">{locale === "de" ? "Alle Weihnachtsvideos von Rom Lee" : "Christmas with Rom Lee – all videos"}</Link>
+        {[christmasFilm.slug, "christmas-for-all", "christmas-dance", "weihnachten-wir-sind-die-engel"].includes(post.slug) && (
+          <Link to="/weihnachten" search={locale === "en" ? undefined : { lang: locale }} className="mt-10 inline-flex min-h-11 items-center text-[#ecc28b] underline underline-offset-4">{christmasCopy(locale).title}</Link>
         )}
         {post.slug === "musik-puls-herz-sport" ? (
           <div className="mt-8 flex flex-wrap gap-4">

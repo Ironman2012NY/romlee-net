@@ -1,3 +1,4 @@
+import { ChristmasFilmSection } from "@/components/christmas-film";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell, PageHead } from "@/components/site-shell";
 import { YoutubeEmbed } from "@/components/youtube-embed";
@@ -6,7 +7,7 @@ import { CHRISTMAS_LYRICS } from "@/data/featured-lyrics";
 import { useLocale } from "@/lib/locale";
 
 export const Route = createFileRoute("/weihnachten")({
-  head: () => ({ meta: [{ title: "Weihnachten mit Rom Lee | RomleeMusic" }, { name: "description", content: "Christmas Is For All, Christmas Dance und We Are the Angels. Die Weihnachtsvideos und Originaltexte von Rom Lee." }] }),
+  head: () => ({ meta: [{ title: "Weihnachten mit Rom Lee | RomleeMusic" }, { name: "description", content: "Christmas Is for Us All (Cinematic Version), Christmas Dance und We Are the Angels. Die Weihnachtsvideos und Originaltexte von Rom Lee." }] }),
   component: ChristmasPage,
 });
 
@@ -17,6 +18,7 @@ function ChristmasPage() {
     <SiteShell>
       <PageHead title={copy.title} lead={copy.lead} />
       <main className="mx-auto max-w-6xl space-y-16 px-4 pb-20 sm:px-6">
+        <ChristmasFilmSection />
         <section>
           <h2 className="font-display text-3xl">Christmas for You and Me</h2>
           <div className="mt-6 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_16rem]">
