@@ -13,14 +13,15 @@ import { useT } from "@/components/lang-switch";
 import { useLocale } from "@/lib/locale";
 import { videosByViews } from "@/data/youtube-order";
 import { homeCopy } from "@/data/home-copy";
-import { fetchYoutubeStats, viewsFor, YT_FLOOR, type YtStats } from "@/lib/youtube";
+import { loadYoutubeStats, viewsFor, YT_FLOOR, type YtStats } from "@/lib/youtube";
 import { formatNumber, formatViews } from "@/lib/utils";
 import { ChristmasFeature } from "@/components/christmas-film";
 import { christmasFilm, christmasVideoSchema } from "@/data/christmas-film";
 
 export const Route = createFileRoute("/")({
-  loader: async () => ({ yt: await fetchYoutubeStats() }),
-  staleTime: 0,
+  // Keep the channel lookup on the server, including client-side navigation.
+  loader: async () => ({ yt: await loadYoutubeStats() }),
+  staleTime: 60_000,
   head: () => ({
     meta: [
       { title: "Rom Lee Music | Christmas Is for Us All (Cinematic Version)" },
