@@ -3,14 +3,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { POSTS, localizePost } from "@/data/blog";
 import { SITE } from "@/data/site";
 import { PageHead, SiteShell } from "@/components/site-shell";
-import { useT } from "@/components/lang-switch";
-import { useLocale } from "@/lib/locale";
+import { usePageLocale, useT } from "@/components/lang-switch";
 
 export const Route = createFileRoute("/blog/")({ component: BlogIndex });
 
 function BlogIndex() {
   const copy = useT();
-  const locale = useLocale((s) => s.locale);
+  const locale = usePageLocale();
   const posts = POSTS.map((p) => localizePost(p, locale));
   return (
     <SiteShell>
@@ -22,7 +21,7 @@ function BlogIndex() {
                 key={post.slug}
                 to="/blog/$slug"
                 params={{ slug: post.slug }}
-                search={locale === "en" ? undefined : { lang: locale }}
+                search={{ lang: locale }}
                 className="overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-border-strong"
               >
                 {post.cover ? (

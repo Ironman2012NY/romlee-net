@@ -1,4 +1,6 @@
-import { hospiceSlug } from "@/data/hospices";
+import { hospiceLanguage, hospiceSlug, hospiceStory, hospiceUrl } from "@/data/hospices";
+import { usePageLocale } from "@/components/lang-switch";
+import { RTL_LOCALES } from "@/lib/locale";
 import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
@@ -13,16 +15,18 @@ function ShareMeta() {
   const path = useRouterState({ select: (state) => state.location.pathname });
   const article = path === `/blog/${christmasFilm.slug}`;
   const hospice = path === `/blog/${hospiceSlug}`;
+  const language = hospiceLanguage(usePageLocale());
+  const story = hospiceStory[language];
   const featured = article || path === "/" || path === "/weihnachten";
   const image = featured ? base + christmasFilm.cover : SITE.shareImage;
-  const title = hospice ? "Musik für das Leben · Muzyka dla życia | Rom Lee Music" : featured ? `${christmasFilm.title} · ${christmasFilm.version} | Rom Lee Music` : SITE.shareText;
-  const description = hospice ? "Krakau und Gliwice · Kraków i Gliwice – Hilfe für zwei Hospize · Pomoc dla dwóch hospicjów" : featured ? christmasFilm.description : SITE.shareText;
+  const title = hospice ? `${story.title} | Rom Lee Music` : featured ? `${christmasFilm.title} · ${christmasFilm.version} | Rom Lee Music` : SITE.shareText;
+  const description = hospice ? story.excerpt : featured ? christmasFilm.description : SITE.shareText;
   return (
     <>
       <meta property="og:title" content={title} data-page-card={featured ? "featured" : undefined} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content={article || hospice ? "article" : "website"} />
-      <meta property="og:url" content={base + path} />
+      <meta property="og:url" content={base + (hospice ? hospiceUrl(language) : path)} />
       <meta property="og:site_name" content={APP_NAME} />
       <meta property="og:image" content={image} />
       <meta property="og:image:secure_url" content={image} />
@@ -59,10 +63,14 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
     ],
   }),
-  component: () => (
-    <html lang="en" translate="no" className="antialiased notranslate" suppressHydrationWarning>
+  component: RootDocument,
+});
+
+function RootDocument() {
+  const lang = usePageLocale();
+  return (
+    <html lang={lang} dir={RTL_LOCALES.includes(lang) ? "rtl" : "ltr"} className="antialiased" suppressHydrationWarning>
       <head>
-        <meta name="google" content="notranslate" />
         <ShareMeta />
         <HeadContent />
       </head>
@@ -74,5 +82,5 @@ export const Route = createRootRoute({
         <Scripts />
       </body>
     </html>
-  ),
-});
+  );
+}

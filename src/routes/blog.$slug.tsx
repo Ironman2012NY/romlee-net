@@ -1,5 +1,6 @@
+import { useEffect } from "react";
 import { HospiceAppeal, HospiceLanguages } from "@/components/hospice-appeal";
-import { hospiceSlug, hospiceStory } from "@/data/hospices";
+import { hospiceLanguage, hospiceLanguages, hospiceSlug, hospiceStory, hospiceUrl } from "@/data/hospices";
 import { ChristmasFilmPlayer, ChristmasLetter } from "@/components/christmas-film";
 import { christmasFilm, christmasVideoSchema } from "@/data/christmas-film";
 import { christmasCopy, danceClips } from "@/data/christmas";
@@ -10,8 +11,7 @@ import { SITE } from "@/data/site";
 import { SiteShell } from "@/components/site-shell";
 import { WaterSeo, WATER_SEO } from "@/components/water-seo";
 import { YoutubeEmbed } from "@/components/youtube-embed";
-import { useT } from "@/components/lang-switch";
-import { useLocale } from "@/lib/locale";
+import { usePageLocale, useT } from "@/components/lang-switch";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -19,14 +19,23 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!post) throw notFound();
     return { post };
   },
-  head: ({ params }) => {
+  head: ({ params, match }) => {
     if (params.slug === hospiceSlug) {
+      const language = hospiceLanguage((match?.search as { lang?: unknown })?.lang);
+      const story = hospiceStory[language];
+      const origin = "https://www.romleemusic.com";
       return {
         meta: [
-          { title: "Musik für das Leben · Muzyka dla życia | Rom Lee Music" },
-          { name: "description", content: "Krakau und Gliwice · Kraków i Gliwice – Unterstützung für zwei Hospize. Pomoc w odnowieniu elewacji hospicjum w Gliwicach." },
+          { title: `${story.title} | Rom Lee Music` },
+          { name: "description", content: story.excerpt },
         ],
-        links: [{ rel: "canonical", href: `https://www.romleemusic.com/blog/${hospiceSlug}` }],
+        links: [
+          { rel: "canonical", href: origin + hospiceUrl(language) },
+          ...hospiceLanguages.map((lang) => ({
+            rel: "alternate", hrefLang: lang, href: origin + hospiceUrl(lang),
+          })),
+          { rel: "alternate", hrefLang: "x-default", href: `${origin}/blog/${hospiceSlug}` },
+        ],
       };
     }
     if (params.slug === christmasFilm.slug) {
@@ -53,23 +62,27 @@ export const Route = createFileRoute("/blog/$slug")({
 
 function BlogPostPage() {
   const { post: raw } = Route.useLoaderData();
-  const locale = useLocale((s) => s.locale);
+  const locale = usePageLocale();
   const copy = useT();
   const post = localizePost(raw, locale);
   const hospice = post.slug === hospiceSlug;
-  const articleLang = locale === "pl" ? "pl" : "de";
+  const articleLang = hospiceLanguage(locale);
   const isGreeting = post.slug === christmasFilm.slug;
+
+  useEffect(() => {
+    if (hospice) document.title = `${post.title} | Rom Lee Music`;
+  }, [hospice, post.title]);
 
   return (
     <SiteShell>
       {post.slug === "water-keep-it-for-tomorrow" ? <WaterSeo /> : null}
-      <article lang={hospice ? articleLang : undefined} dir={hospice ? "ltr" : undefined} className="mx-auto max-w-3xl px-4 pb-20 pt-32 sm:px-6 sm:pt-44">
+      <article lang={hospice ? articleLang : undefined} dir={hospice ? (articleLang === "ar" ? "rtl" : "ltr") : undefined} className="mx-auto max-w-3xl px-4 pb-20 pt-32 sm:px-6 sm:pt-44">
         <Link
           to="/blog"
-          search={locale === "en" ? undefined : { lang: locale }}
+          search={{ lang: locale }}
           className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-fg"
         >
-          <ArrowLeft className="size-4" />
+          <ArrowLeft className="size-4 rtl:rotate-180" />
           {copy.backToPosts}
         </Link>
         {hospice && <HospiceLanguages lang={articleLang} />}
@@ -170,11 +183,11 @@ function BlogPostPage() {
         {["warum-deutsch-polnisch", "weihnachten-wir-sind-die-engel"].includes(post.slug) && (
           <Link to="/blog/$slug" params={{ slug: hospiceSlug }} search={{ lang: articleLang }}
             className="mt-10 inline-flex min-h-11 items-center text-[#ecc28b] underline underline-offset-4">
-            {hospiceStory[articleLang].title} · DE / PL
+            {hospiceStory[articleLang].title}
           </Link>
         )}
         {[christmasFilm.slug, "christmas-for-all", "christmas-dance", "weihnachten-wir-sind-die-engel"].includes(post.slug) && (
-          <Link to="/weihnachten" search={locale === "en" ? undefined : { lang: locale }} className="mt-10 inline-flex min-h-11 items-center text-[#ecc28b] underline underline-offset-4">{christmasCopy(locale).title}</Link>
+          <Link to="/weihnachten" search={{ lang: locale }} className="mt-10 inline-flex min-h-11 items-center text-[#ecc28b] underline underline-offset-4">{christmasCopy(locale).title}</Link>
         )}
         {post.slug === "musik-puls-herz-sport" ? (
           <div className="mt-8 flex flex-wrap gap-4">

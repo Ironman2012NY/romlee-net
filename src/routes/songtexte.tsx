@@ -40,7 +40,7 @@ const catalog = [...allLyrics.map(song => ({ ...song, available: true })), ...pe
 function NumberedLyrics({ text, lang }: { text: string; lang: Lang }) {
   let lineNumber = 0;
   const heading = /^(?:verse|strophe|chorus|refrain|zwrotka|refren|verso|estribillo|coro|intro|outro|bridge|puente|finale|zwrotka|estrofa)(?:$|\s+\d|\s*[:/—–-]|\s+(?:final|końcowy|ending))/i;
-  return <div lang={lang} dir="ltr" className="mx-auto max-w-2xl rounded-lg border border-border bg-bg/50 px-4 py-5 sm:px-7">
+  return <div lang={lang} dir="ltr" translate="no" className="mx-auto max-w-2xl rounded-lg border border-border bg-bg/50 px-4 py-5 sm:px-7">
     {text.split(/\r?\n/).map((line, index) => {
       if (!line.trim()) return <div key={index} className="h-4" aria-hidden="true" />;
       if (heading.test(line.trim()) || /^(?:Strophe|Refrain) (?:eins|zwei|drei|vier|fünf)$|^Estrofa (?:uno|dos|tres|cuatro|cinco)$|^(?:Finaler Refrain|Final Chorus)$/i.test(line.trim())) return <h3 key={index} className="mb-2 mt-5 text-base font-semibold tracking-wide text-accent first:mt-0">{line}</h3>;

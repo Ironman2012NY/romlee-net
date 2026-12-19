@@ -1,4 +1,4 @@
-import { hospiceSlug } from "@/data/hospices";
+import { hospiceLanguage, hospiceSlug, hospiceStory } from "@/data/hospices";
 import { christmasCopy } from "@/data/christmas";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, FileText, Heart, Youtube } from "lucide-react";
@@ -10,8 +10,7 @@ import { TrackRow } from "@/components/track-row";
 import { YoutubeEmbed } from "@/components/youtube-embed";
 import { useLiveYoutube, YoutubeLiveStats } from "@/components/youtube-live-stats";
 import { PlaylistTiles } from "@/components/playlist-tiles";
-import { useT } from "@/components/lang-switch";
-import { useLocale } from "@/lib/locale";
+import { usePageLocale, useT } from "@/components/lang-switch";
 import { videosByViews } from "@/data/youtube-order";
 import { homeCopy } from "@/data/home-copy";
 import { loadYoutubeStats, viewsFor, YT_FLOOR, type YtStats } from "@/lib/youtube";
@@ -80,7 +79,7 @@ function Home() {
   const recentIds = [...new Set([...uploads.map(entry => entry.id), ...recentVideoIds])].slice(0, 6);
   const latest = TRACKS.slice(0, 8);
   const copy = useT();
-  const locale = useLocale((s) => s.locale);
+  const locale = usePageLocale();
   const home = homeCopy(locale);
   const album = albumCopy[locale as keyof typeof albumCopy] ?? albumCopy.en;
 
@@ -105,7 +104,7 @@ function Home() {
             <p className="mt-4 text-sm text-muted">English · Deutsch · Polski · Español</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="https://music.amazon.fr/albums/B0HSQHD2BX" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-fg px-5 py-3 text-sm font-medium text-accent-fg">{album.listen}<ArrowRight className="size-4" /></a>
-              <Link to="/weihnachten" search={locale === "en" ? undefined : { lang: locale }} className="inline-flex min-h-11 items-center rounded-md border border-border-strong px-5 py-3 text-sm text-fg">{album.videos}</Link>
+              <Link to="/weihnachten" search={{ lang: locale }} className="inline-flex min-h-11 items-center rounded-md border border-border-strong px-5 py-3 text-sm text-fg">{album.videos}</Link>
             </div>
           </div>
         </div>
@@ -135,7 +134,7 @@ function Home() {
                 key={post.slug}
                 to="/blog/$slug"
                 params={{ slug: post.slug }}
-                search={locale === "en" ? undefined : { lang: locale }}
+                search={{ lang: locale }}
                 className="group overflow-hidden rounded-xl border border-border bg-elevated"
               >
                 {post.cover ? (
@@ -352,7 +351,7 @@ function Home() {
           <Link
             to="/blog/$slug"
             params={{ slug: hospiceSlug }}
-            search={locale === "en" ? undefined : { lang: locale }}
+            search={{ lang: locale }}
             className="flex flex-col overflow-hidden rounded-xl border border-border bg-elevated transition-colors hover:border-border-strong"
           >
             <div className="flex h-full flex-col p-6">
@@ -360,7 +359,7 @@ function Home() {
               <h3 className="font-display text-2xl text-fg">{copy.charity}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{copy.charityLead}</p>
               <span className="mt-4 inline-flex items-center gap-2 text-sm text-fg">
-                {locale === "de" ? "Helfen und spenden" : locale === "pl" ? "Jak pomóc" : copy.more} · DE / PL
+                {hospiceLanguage(locale) === locale ? hospiceStory[hospiceLanguage(locale)].howToHelp : copy.more}
                 <ArrowRight className="size-4" />
               </span>
             </div>

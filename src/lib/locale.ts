@@ -52,35 +52,48 @@ export function isLocale(value: string): value is Locale {
   return (LOCALES as readonly string[]).includes(value);
 }
 
-function readLocale(fallback: Locale): Locale {
-  if (typeof window === "undefined") return "en";
-  const query = new URLSearchParams(window.location.search).get("lang");
-  return query && isLocale(query) ? query : fallback;
+export function languageFromSearch(search: string): Locale | undefined {
+  const language = new URLSearchParams(search).get("lang");
+  return language && isLocale(language) ? language : undefined;
+}
+
+export function browserLocale(languages: readonly string[]): Locale {
+  for (const tag of languages) {
+    const base = tag.toLowerCase().split(/[-_]/)[0];
+    if (isLocale(base)) return base;
+    if (base === "nb" || base === "nn") return "no";
+  }
+  return "en";
 }
 
 function writeLocale(locale: Locale) {
   if (typeof window === "undefined") return;
   const url = new URL(window.location.href);
-  if (locale === "en") url.searchParams.delete("lang");
-  else url.searchParams.set("lang", locale);
+  // An explicit choice of English must survive a refresh in a different browser language.
+  url.searchParams.set("lang", locale);
   window.history.replaceState(window.history.state, "", url);
 }
 
 type LocaleState = {
   locale: Locale;
+  ready: boolean;
   setLocale: (locale: Locale) => void;
   hydrate: () => void;
 };
 
 export const useLocale = create<LocaleState>((set, get) => ({
   locale: "en",
+  ready: false,
   setLocale: (locale) => {
     writeLocale(locale);
-    set({ locale });
+    set({ locale, ready: true });
   },
   hydrate: () => {
-    const locale = readLocale(get().locale);
-    writeLocale(locale);
-    set({ locale });
+    if (typeof window === "undefined") return;
+    const { locale, ready } = get();
+    const requested = languageFromSearch(window.location.search);
+    const preferred = navigator.languages?.length ? navigator.languages : [navigator.language || "en"];
+    const next = requested ?? (ready ? locale : browserLocale(preferred));
+    if (!ready || next !== locale) set({ locale: next, ready: true });
   },
 }));
