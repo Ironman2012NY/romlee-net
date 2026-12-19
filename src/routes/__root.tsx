@@ -1,3 +1,4 @@
+import { hospiceSlug } from "@/data/hospices";
 import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
@@ -11,15 +12,16 @@ const base = "https://www.romleemusic.com";
 function ShareMeta() {
   const path = useRouterState({ select: (state) => state.location.pathname });
   const article = path === `/blog/${christmasFilm.slug}`;
+  const hospice = path === `/blog/${hospiceSlug}`;
   const featured = article || path === "/" || path === "/weihnachten";
   const image = featured ? base + christmasFilm.cover : SITE.shareImage;
-  const title = featured ? `${christmasFilm.title} · ${christmasFilm.version} | Rom Lee Music` : SITE.shareText;
-  const description = featured ? christmasFilm.description : SITE.shareText;
+  const title = hospice ? "Musik für das Leben · Muzyka dla życia | Rom Lee Music" : featured ? `${christmasFilm.title} · ${christmasFilm.version} | Rom Lee Music` : SITE.shareText;
+  const description = hospice ? "Krakau und Gliwice · Kraków i Gliwice – Hilfe für zwei Hospize · Pomoc dla dwóch hospicjów" : featured ? christmasFilm.description : SITE.shareText;
   return (
     <>
       <meta property="og:title" content={title} data-page-card={featured ? "featured" : undefined} />
       <meta property="og:description" content={description} />
-      <meta property="og:type" content={article ? "article" : "website"} />
+      <meta property="og:type" content={article || hospice ? "article" : "website"} />
       <meta property="og:url" content={base + path} />
       <meta property="og:site_name" content={APP_NAME} />
       <meta property="og:image" content={image} />

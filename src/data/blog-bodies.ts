@@ -1,8 +1,6 @@
+import { hospicePledge } from "@/data/hospices";
 import type { Locale } from "@/lib/locale";
 import type { BlogText } from "@/data/blog-i18n";
-
-const HOSPICE_LINE =
-  "Krakowskie Hospicjum dla Dzieci im. ks. Józefa Tischnera, KRS 0000203313. E-mail: kontakt@hospicjumtischnera.org · Tel. +48 12 269 86 20 · IBAN: 98 1240 1444 1111 0010 1566 6214 · SWIFT: PKOPPLPW";
 
 const PMID = "Herz. 2018 Feb;43(1):43-52. doi: 10.1007/s00059-016-4520-7. PMID: 28116463.";
 
@@ -631,168 +629,154 @@ export const LOVE_MORE: Partial<Record<Locale, BlogText>> = {
 
 export const HOSPIZ_MORE: Partial<Record<Locale, BlogText>> = {
   pl: {
-    title: "Dlaczego niemiecki i polski? Wszystko przekazujemy hospicjum dziecięcemu w Krakowie",
-    excerpt:
-      "W wieku 13 lat z Polski przez Friedland. Dziś piosenki w dwóch językach — a cały dochód idzie na hospicjum dziecięce w Krakowie.",
+    extra: [],
+    title: "Dlaczego śpiewam po niemiecku i po polsku?",
+    excerpt: hospicePledge.pl,
     dateLabel: "lipiec 2026",
     paragraphs: [
       "Przyjechałem z mamą do Niemiec z Polski przez Friedland, gdy miałem 13 lat (mama uciekła około 50 lat temu) — tego chciała. Stara historia: Śląsk był niemiecko-polski. Byliśmy ewangelikami, zmieszani przez dawne wojny, a mama chciała wrócić do ojczyzny. Próbuję opracować polskie korzenie i pisać piosenki w dwóch językach.",
-      "Teraz mamy około 2500 słuchaczy w Polsce i liczba rośnie — przy zaledwie dwóch piosenkach ponad 5000 odtworzeń. Dostaliśmy też zaproszenie, by pojechać i zaśpiewać. I żeby to powiedzieć: wszystko, co robimy, jest charytatywne; całość przekazujemy na:",
-      HOSPICE_LINE,
+      "Teraz mamy około 2500 słuchaczy w Polsce i liczba rośnie — przy zaledwie dwóch piosenkach ponad 5000 odtworzeń. Dostaliśmy też zaproszenie, by pojechać i zaśpiewać.",
+      hospicePledge.pl,
     ],
   },
   fr: {
-    title: "Pourquoi l’allemand et le polonais ? Nous donnons tout à l’hospice pour enfants de Cracovie",
-    excerpt:
-      "À 13 ans, de Pologne via Friedland. Aujourd’hui des chansons en deux langues — et tous les revenus vont à l’hospice pour enfants de Cracovie.",
+    title: "Pourquoi l’allemand et le polonais ?",
+    excerpt: hospicePledge.fr,
     dateLabel: "juillet 2026",
     paragraphs: [
       "Je suis arrivé avec ma mère de Pologne via Friedland à 13 ans (elle a fui il y a environ 50 ans) — c’était son souhait. Vieille histoire : la Silésie était germano-polonaise. Nous étions protestants, mêlés par les guerres anciennes, et elle voulait rentrer chez elle. J’essaie de retravailler mes racines polonaises et d’écrire des chansons en deux langues.",
-      "Nous avons actuellement quelque 2 500 auditeurs en Pologne, et le nombre croît — avec seulement deux chansons, plus de 5 000 streams. Nous avons aussi une invitation à y aller chanter. Et pour que je le dise : tout ce que nous faisons est caritatif ; nous donnons tout à :",
-      HOSPICE_LINE,
+      "Nous avons actuellement quelque 2 500 auditeurs en Pologne, et le nombre croît — avec seulement deux chansons, plus de 5 000 streams. Nous avons aussi une invitation à y aller chanter.",
+      hospicePledge.fr,
     ],
   },
   it: {
-    title: "Perché tedesco e polacco? Doniamo tutto all’ospizio pediatrico di Cracovia",
-    excerpt:
-      "A 13 anni dalla Polonia via Friedland. Oggi canzoni in due lingue — e tutti i proventi vanno all’ospizio pediatrico di Cracovia.",
+    title: "Perché tedesco e polacco?",
+    excerpt: hospicePledge.it,
     dateLabel: "luglio 2026",
     paragraphs: [
       "Sono arrivato con mia madre dalla Polonia via Friedland a 13 anni (lei fuggì circa 50 anni fa) — era ciò che voleva. Vecchia storia: la Slesia era tedesco-polacca. Eravamo protestanti, mescolati dalle guerre vecchie, e lei voleva tornare a casa. Cerco di elaborare le radici polacche e di scrivere canzoni in due lingue.",
-      "Ora abbiamo circa 2500 ascoltatori in Polonia, e cresce — con solo due canzoni, oltre 5000 stream. Abbiamo anche un invito ad andare a cantare. E perché lo dica: tutto ciò che facciamo è benefico; doniamo tutto a:",
-      HOSPICE_LINE,
+      "Ora abbiamo circa 2500 ascoltatori in Polonia, e cresce — con solo due canzoni, oltre 5000 stream. Abbiamo anche un invito ad andare a cantare.",
+      hospicePledge.it,
     ],
   },
   pt: {
-    title: "Porquê alemão e polaco? Doamos tudo ao hospício infantil de Cracóvia",
-    excerpt:
-      "Aos 13 anos da Polónia via Friedland. Hoje canções em duas línguas — e todas as receitas vão para o hospício infantil de Cracóvia.",
+    title: "Porquê alemão e polaco?",
+    excerpt: hospicePledge.pt,
     dateLabel: "julho de 2026",
     paragraphs: [
       "Cheguei com a minha mãe da Polónia via Friedland aos 13 anos (ela fugiu há cerca de 50 anos) — era o que ela queria. História antiga: a Silésia era germano-polaca. Éramos protestantes, misturados pelas guerras velhas, e ela queria voltar a casa. Tento trabalhar as raízes polacas e escrever canções em duas línguas.",
-      "Agora temos uns 2500 ouvintes na Polónia, e cresce — com só duas canções, mais de 5000 streams. Também fomos convidados a ir cantar. E para que o diga: tudo o que fazemos é caritativo; doamos tudo a:",
-      HOSPICE_LINE,
+      "Agora temos uns 2500 ouvintes na Polónia, e cresce — com só duas canções, mais de 5000 streams. Também fomos convidados a ir cantar.",
+      hospicePledge.pt,
     ],
   },
   no: {
-    title: "Hvorfor tysk og polsk? Vi gir alt til barnehospicet i Kraków",
-    excerpt:
-      "Som 13-åring fra Polen via Friedland. I dag sanger på to språk — og alle inntekter går til barnehospicet i Kraków.",
+    title: "Hvorfor tysk og polsk?",
+    excerpt: hospicePledge.no,
     dateLabel: "juli 2026",
     paragraphs: [
       "Jeg kom med moren min fra Polen via Friedland som 13-åring (hun flyktet for rundt 50 år siden) — det var det hun ville. Gammel historie: Schlesien var tysk-polsk. Vi var protestanter, blandet av de gamle krigene, og hun ville hjem. Jeg prøver å bearbeide de polske røttene og skrive sanger på to språk.",
-      "Nå har vi rundt 2500 lyttere i Polen, og tallet vokser — med bare to sanger over 5000 strømminger. Vi har også fått invitasjon til å reise og synge. Og for at jeg skal si det: alt vi gjør er veldedig; vi gir alt til:",
-      HOSPICE_LINE,
+      "Nå har vi rundt 2500 lyttere i Polen, og tallet vokser — med bare to sanger over 5000 strømminger. Vi har også fått invitasjon til å reise og synge.",
+      hospicePledge.no,
     ],
   },
   tr: {
-    title: "Neden Almanca ve Lehçe? Her şeyi Kraków’daki çocuk hospisine bağışlıyoruz",
-    excerpt:
-      "13 yaşında Polonya’dan Friedland üzerinden. Bugün iki dilde şarkılar — tüm gelir Kraków’daki çocuk hospisine gider.",
+    title: "Neden Almanca ve Lehçe?",
+    excerpt: hospicePledge.tr,
     dateLabel: "Temmuz 2026",
     paragraphs: [
       "Annemle 13 yaşında Polonya’dan Friedland üzerinden geldim (annem yaklaşık 50 yıl önce kaçmıştı) — o bunu istiyordu. Eski hikâye: Silezya Alman-Leh’ti. Protestandık, eski savaşlarla karışmıştık, o da yurduna dönmek istiyordu. Leh köklerimi işlemeye ve iki dilde şarkı yazmaya çalışıyorum.",
-      "Şu an Polonya’da yaklaşık 2500 dinleyicimiz var ve artıyor — yalnızca iki şarkıyla 5000’den fazla dinleme. Oraya gidip söylemek için davet de aldık. Ve belirteyim: yaptığımız her şey hayır amaçlı; hepsini şuraya bağışlıyoruz:",
-      HOSPICE_LINE,
+      "Şu an Polonya’da yaklaşık 2500 dinleyicimiz var ve artıyor — yalnızca iki şarkıyla 5000’den fazla dinleme. Oraya gidip söylemek için davet de aldık.",
+      hospicePledge.tr,
     ],
   },
   ru: {
-    title: "Почему немецкий и польский? Всё отдаём детскому хоспису в Кракове",
-    excerpt:
-      "В 13 лет из Польши через Фридланд. Сегодня песни на двух языках — и весь доход идёт в детский хоспис в Кракове.",
+    title: "Почему немецкий и польский?",
+    excerpt: hospicePledge.ru,
     dateLabel: "июль 2026",
     paragraphs: [
       "Я приехал с мамой из Польши через Фридланд в 13 лет (она бежала около 50 лет назад) — так она хотела. Старая история: Силезия была немецко-польской. Мы были протестантами, смешанными старыми войнами, и она хотела домой. Я стараюсь прорабатывать польские корни и писать песни на двух языках.",
-      "Сейчас у нас около 2500 слушателей в Польше, и число растёт — при всего двух песнях больше 5000 прослушиваний. Нас также пригласили приехать петь. И чтобы я сказал: всё, что мы делаем, благотворительно; всё отдаём:",
-      HOSPICE_LINE,
+      "Сейчас у нас около 2500 слушателей в Польше, и число растёт — при всего двух песнях больше 5000 прослушиваний. Нас также пригласили приехать петь.",
+      hospicePledge.ru,
     ],
   },
   uk: {
-    title: "Чому німецька і польська? Усе віддаємо дитячому хоспісу в Кракові",
-    excerpt:
-      "У 13 років із Польщі через Фрідланд. Сьогодні пісні двома мовами — і весь дохід іде до дитячого хоспісу в Кракові.",
+    title: "Чому німецька і польська?",
+    excerpt: hospicePledge.uk,
     dateLabel: "липень 2026",
     paragraphs: [
       "Я приїхав із мамою з Польщі через Фрідланд у 13 років (вона втекла близько 50 років тому) — так вона хотіла. Стара історія: Сілезія була німецько-польською. Ми були протестантами, змішаними старими війнами, і вона хотіла додому. Намагаюся опрацьовувати польське коріння і писати пісні двома мовами.",
-      "Зараз маємо близько 2500 слухачів у Польщі, і число росте — лише з двома піснями понад 5000 прослуховувань. Нас також запросили приїхати співати. І щоб я сказав: усе, що робимо, благодійне; усе віддаємо:",
-      HOSPICE_LINE,
+      "Зараз маємо близько 2500 слухачів у Польщі, і число росте — лише з двома піснями понад 5000 прослуховувань. Нас також запросили приїхати співати.",
+      hospicePledge.uk,
     ],
   },
   ar: {
-    title: "لماذا الألمانية والبولندية؟ نتبرع بكل شيء لدار رعاية الأطفال في كراكوف",
-    excerpt:
-      "في الثالثة عشرة من بولندا عبر فريدلاند. اليوم أغانٍ بلغتين — وكل العائدات لدار رعاية الأطفال في كراكوف.",
+    title: "لماذا الألمانية والبولندية؟",
+    excerpt: hospicePledge.ar,
     dateLabel: "يوليو 2026",
     paragraphs: [
       "جئت مع أمي من بولندا عبر فريدلاند وأنا في الثالثة عشرة (فرت قبل نحو 50 عاماً) — ذلك ما أرادته. تاريخ قديم: سيليزيا كانت ألمانية-بولندية. كنا بروتستانت، مختلطين بالحروب القديمة، وأرادت العودة إلى وطنها. أحاول معالجة جذوري البولندية وكتابة أغانٍ بلغتين.",
-      "لدينا الآن نحو 2500 مستمع في بولندا والعدد ينمو — بأغنيتين فقط أكثر من 5000 استماع. تلقينا أيضاً دعوة للذهاب والغناء. ولأذكر: كل ما نفعله خيري؛ نتبرع بكل شيء إلى:",
-      HOSPICE_LINE,
+      "لدينا الآن نحو 2500 مستمع في بولندا والعدد ينمو — بأغنيتين فقط أكثر من 5000 استماع. تلقينا أيضاً دعوة للذهاب والغناء.",
+      hospicePledge.ar,
     ],
   },
   he: {
-    title: "למה גרמנית ופולנית? אנחנו תורמים הכול להוספיס הילדים בקרקוב",
-    excerpt:
-      "בגיל 13 מפולין דרך פרידלנד. היום שירים בשתי שפות — וכל ההכנסות להוספיס הילדים בקרקוב.",
+    title: "למה גרמנית ופולנית?",
+    excerpt: hospicePledge.he,
     dateLabel: "יולי 2026",
     paragraphs: [
       "הגעתי עם אמי מפולין דרך פרידלנד בגיל 13 (היא ברחה לפני כ־50 שנה) — זה מה שהיא רצתה. היסטוריה ישנה: שלזיה הייתה גרמנית-פולנית. היינו פרוטסטנטים, מעורבים במלחמות הישנות, והיא רצתה הביתה. אני מנסה לעבד את השורשים הפולניים ולכתוב שירים בשתי שפות.",
-      "עכשיו יש לנו כ־2500 מאזינים בפולין, והמספר גדל — עם שני שירים בלבד מעל 5000 השמעות. קיבלנו גם הזמנה לנסוע ולשיר. וכדי שאזכיר: הכול שאנחנו עושים הוא צדקה; אנחנו תורמים הכול ל:",
-      HOSPICE_LINE,
+      "עכשיו יש לנו כ־2500 מאזינים בפולין, והמספר גדל — עם שני שירים בלבד מעל 5000 השמעות. קיבלנו גם הזמנה לנסוע ולשיר.",
+      hospicePledge.he,
     ],
   },
   hi: {
-    title: "जर्मन और पोलिश क्यों? सब कुछ क्राको के बाल हॉस्पिस को दान",
-    excerpt:
-      "13 वर्ष की आयु में पोलैंड से फ्रीडलैंड होकर। आज दो भाषाओं में गाने — सारी आय क्राको के बाल हॉस्पिस को।",
+    title: "जर्मन और पोलिश क्यों?",
+    excerpt: hospicePledge.hi,
     dateLabel: "जुलाई 2026",
     paragraphs: [
       "मैं माँ के साथ 13 वर्ष की आयु में पोलैंड से फ्रीडलैंड होकर आया (माँ लगभग 50 वर्ष पहले भागीं) — वही वे चाहती थीं। पुरानी कहानी: सिलेसिया जर्मन-पोलिश था। हम प्रोटेस्टेंट थे, पुराने युद्धों से मिले-जुले, और माँ घर लौटना चाहती थीं। मैं पोलिश जड़ों पर काम करता हूँ और दो भाषाओं में गाने लिखता हूँ।",
-      "अभी पोलैंड में लगभग 2500 श्रोता हैं और संख्या बढ़ रही है — केवल दो गानों पर 5000 से अधिक स्ट्रीम। गाने जाने का निमंत्रण भी मिला। और बता दूँ: जो कुछ हम करते हैं वह दान है; सब जाता है:",
-      HOSPICE_LINE,
+      "अभी पोलैंड में लगभग 2500 श्रोता हैं और संख्या बढ़ रही है — केवल दो गानों पर 5000 से अधिक स्ट्रीम। गाने जाने का निमंत्रण भी मिला।",
+      hospicePledge.hi,
     ],
   },
   th: {
-    title: "ทำไมเยอรมันกับโปแลนด์? เราบริจาคทั้งหมดให้สถานดูแลเด็กที่คราคูฟ",
-    excerpt:
-      "อายุ 13 จากโปแลนด์ผ่าน Friedland วันนี้เพลงสองภาษา — รายได้ทั้งหมดไปสถานดูแลเด็กที่คราคูฟ",
+    title: "ทำไมเยอรมันกับโปแลนด์?",
+    excerpt: hospicePledge.th,
     dateLabel: "กรกฎาคม 2026",
     paragraphs: [
       "ผมมากับแม่จากโปแลนด์ผ่าน Friedland ตอนอายุ 13 (แม่หนีเมื่อราว 50 ปีก่อน) — นั่นคือสิ่งที่แม่ต้องการ ประวัติเก่า: ไซลีเซียเป็นเยอรมัน-โปแลนด์ เราเป็นโปรเตสแตนต์ ปนจากสงครามเก่า และแม่อยากกลับบ้าน ผมพยายามทำงานกับรากโปแลนด์และเขียนเพลงสองภาษา",
-      "ตอนนี้มีผู้ฟังราว 2500 คนในโปแลนด์ และเพิ่มขึ้น — แค่สองเพลงมีสตรีมกว่า 5000 เรายังได้รับเชิญให้ไปร้อง และขอกล่าวไว้: ทุกอย่างที่เราทำเป็นการกุศล เราบริจาคทั้งหมดให้:",
-      HOSPICE_LINE,
+      "ตอนนี้มีผู้ฟังราว 2500 คนในโปแลนด์ และเพิ่มขึ้น — แค่สองเพลงมีสตรีมกว่า 5000 เรายังได้รับเชิญให้ไปร้อง",
+      hospicePledge.th,
     ],
   },
   ja: {
-    title: "なぜドイツ語とポーランド語か。収益はすべてクラクフの小児ホスピスへ",
-    excerpt:
-      "13歳でポーランドからフリートラント経由。今は二つの言語で歌い、収益はすべてクラクフの小児ホスピスへ。",
+    title: "なぜドイツ語とポーランド語で歌うのか？",
+    excerpt: hospicePledge.ja,
     dateLabel: "2026年7月",
     paragraphs: [
       "13歳のとき母とポーランドからフリートラント経由で来ました（母は約50年前に逃れました）——それが母の望みでした。古い話です。シレジアはドイツ・ポーランドでした。プロテスタントで、古い戦争で混ざり、母は故郷に帰りたかった。私はポーランドの根を掘り起こし、二つの言語で歌を書いています。",
-      "いまポーランドに約2500人の聴き手がいて、増えています。曲は二つだけで5000回以上の再生。歌う招待も受けました。言っておきます。私たちの活動はすべて慈善です。すべてを次へ寄付します：",
-      HOSPICE_LINE,
+      "いまポーランドに約2500人の聴き手がいて、増えています。曲は二つだけで5000回以上の再生。歌う招待も受けました。",
+      hospicePledge.ja,
     ],
   },
   ko: {
-    title: "왜 독일어와 폴란드어인가. 수익은 모두 크라쿠프 소아 호스피스로",
-    excerpt:
-      "13세에 폴란드에서 프리틀란트를 거쳐. 오늘은 두 언어로 노래하고, 수익은 모두 크라쿠프 소아 호스피스로.",
+    title: "왜 독일어와 폴란드어로 노래할까요?",
+    excerpt: hospicePledge.ko,
     dateLabel: "2026년 7월",
     paragraphs: [
       "13세에 어머니와 폴란드에서 프리틀란트를 거쳐 왔습니다(어머니는 약 50년 전에 피했습니다) — 그것이 어머니의 바람이었습니다. 옛 이야기: 실레시아는 독일·폴란드였습니다. 개신교였고 옛 전쟁으로 섞였고, 어머니는 고향으로 돌아가고 싶었습니다. 폴란드 뿌리를 다루고 두 언어로 노래를 씁니다.",
-      "지금 폴란드에 약 2500명의 청취자가 있고 늘어납니다. 노래 두 곡만으로 5000회 이상 스트리밍. 가서 부르라는 초대도 받았습니다. 그리고 말해 둡니다. 우리가 하는 일은 모두 자선입니다. 전부를 다음으로 기부합니다:",
-      HOSPICE_LINE,
+      "지금 폴란드에 약 2500명의 청취자가 있고 늘어납니다. 노래 두 곡만으로 5000회 이상 스트리밍. 가서 부르라는 초대도 받았습니다.",
+      hospicePledge.ko,
     ],
   },
   id: {
-    title: "Mengapa Jerman dan Polandia? Semua kami sumbangkan ke hospis anak di Kraków",
-    excerpt:
-      "Usia 13 dari Polandia lewat Friedland. Kini lagu dalam dua bahasa — semua hasil ke hospis anak di Kraków.",
+    title: "Mengapa Jerman dan Polandia?",
+    excerpt: hospicePledge.id,
     dateLabel: "Juli 2026",
     paragraphs: [
       "Saya datang bersama ibu dari Polandia lewat Friedland pada usia 13 (ibu kabur sekitar 50 tahun lalu) — itu yang ia inginkan. Sejarah lama: Silesia bersifat Jerman-Polandia. Kami Protestan, tercampur perang lama, dan ia ingin pulang. Saya mencoba mengolah akar Polandia dan menulis lagu dalam dua bahasa.",
-      "Kini kami punya sekitar 2500 pendengar di Polandia, dan jumlahnya tumbuh — dengan hanya dua lagu lebih dari 5000 streaming. Kami juga diundang untuk datang menyanyi. Dan supaya saya sebut: semua yang kami lakukan bersifat amal; kami menyumbangkan semuanya ke:",
-      HOSPICE_LINE,
+      "Kini kami punya sekitar 2500 pendengar di Polandia, dan jumlahnya tumbuh — dengan hanya dua lagu lebih dari 5000 streaming. Kami juga diundang untuk datang menyanyi.",
+      hospicePledge.id,
     ],
   },
 };

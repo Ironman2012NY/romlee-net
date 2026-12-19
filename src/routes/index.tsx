@@ -1,6 +1,7 @@
+import { hospiceSlug } from "@/data/hospices";
 import { christmasCopy } from "@/data/christmas";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, FileText, Youtube } from "lucide-react";
+import { ArrowRight, FileText, Heart, Youtube } from "lucide-react";
 import { POSTS, localizePost } from "@/data/blog";
 import { NAV, SITE } from "@/data/site";
 import { LANG_LABEL, TRACKS, coverForYoutubeId, displaySongTitle } from "@/data/tracks";
@@ -350,19 +351,16 @@ function Home() {
           </Link>
           <Link
             to="/blog/$slug"
-            params={{ slug: "warum-deutsch-polnisch" }}
+            params={{ slug: hospiceSlug }}
+            search={locale === "en" ? undefined : { lang: locale }}
             className="flex flex-col overflow-hidden rounded-xl border border-border bg-elevated transition-colors hover:border-border-strong"
           >
-            <img
-              src="/images/hospiz/visite.png"
-              alt={SITE.hospice.name}
-              className="w-full object-contain bg-fg"
-            />
-            <div className="p-6">
+            <div className="flex h-full flex-col p-6">
+              <Heart className="mb-3 size-5 fill-current text-accent" aria-hidden="true" />
               <h3 className="font-display text-2xl text-fg">{copy.charity}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{copy.charityLead}</p>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{copy.charityLead}</p>
               <span className="mt-4 inline-flex items-center gap-2 text-sm text-fg">
-                {copy.more}
+                {locale === "de" ? "Helfen und spenden" : locale === "pl" ? "Jak pomóc" : copy.more} · DE / PL
                 <ArrowRight className="size-4" />
               </span>
             </div>

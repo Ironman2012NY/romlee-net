@@ -1,3 +1,4 @@
+import { hospicePledge, hospiceSlug, hospiceStory } from "@/data/hospices";
 import { christmasFilm, christmasStory } from "@/data/christmas-film";
 import type { Locale } from "@/lib/locale";
 import type { BlogPost } from "@/data/blog";
@@ -427,38 +428,26 @@ const LOVE: Partial<Record<Locale, BlogText>> = {
 
 const HOSPIZ: Partial<Record<Locale, BlogText>> = {
   en: {
-    title: "Why German and Polish? We donate everything to the children’s hospice in Kraków",
+    title: "Why I sing in German and Polish",
     excerpt:
-      "At 13 from Poland via Friedland. Today songs in two languages — and all proceeds go to the children’s hospice in Kraków.",
+      "I came to Germany from Poland via Friedland at thirteen. Today I sing in both languages.",
     dateLabel: "July 2026",
     paragraphs: [
       "I came with my mother from Poland via Friedland at the age of 13 (my mother fled about 50 years ago) — that was what she wanted. Old history: Silesia was German-Polish, and so on. We were Protestant, mixed through the old wars, and my mother wanted to go home. I try to work through my Polish roots and write songs in two languages.",
-      "Right now we have a good 2,500 listeners in Poland, and the number is growing — with only two songs, over 5,000 streams. We have also been invited to go over and sing. And so that I mention it: everything we do is charitable; we donate everything to:",
-      "Public-benefit institution — Krakowskie Hospicjum dla Dzieci im. ks. Józefa Tischnera, KRS 0000203313. Email: kontakt@hospicjumtischnera.org · Phone: +48 12 269 86 20 · IBAN: 98 1240 1444 1111 0010 1566 6214 · SWIFT: PKOPPLPW",
+      "Right now we have a good 2,500 listeners in Poland, and the number is growing — with only two songs, over 5,000 streams. We have also been invited to go over and sing.",
+      hospicePledge.en,
     ],
   },
-  pl: {
-    title: "Dlaczego niemiecki i polski? Wszystko przekazujemy hospicjum dziecięcemu w Krakowie",
-    excerpt:
-      "W wieku 13 lat z Polski przez Friedland. Dziś piosenki w dwóch językach — a cały dochód idzie na hospicjum dziecięce w Krakowie.",
-    dateLabel: "lipiec 2026",
-  },
   es: {
-    title: "¿Por qué alemán y polaco? Donamos todo al hospicio infantil de Cracovia",
+    title: "Por qué canto en alemán y en polaco",
     excerpt:
-      "A los 13 años desde Polonia por Friedland. Hoy canciones en dos lenguas — y todos los ingresos van al hospicio infantil de Cracovia.",
+      "A los 13 años llegué de Polonia a Alemania pasando por Friedland. Hoy canto en los dos idiomas.",
     dateLabel: "julio de 2026",
     paragraphs: [
       "Llegué con mi madre de Polonia por Friedland a los 13 años (ella huyó hace unos 50 años) — eso era lo que ella quería. Historia antigua: Silesia era germano-polaca. Éramos protestantes, mezclados por las guerras viejas, y ella quería volver a su tierra. Intento trabajar mis raíces polacas y escribir canciones en dos idiomas.",
-      "Ahora tenemos unos 2500 oyentes en Polonia, y crece — con solo dos canciones, más de 5000 streams. También nos han invitado a ir a cantar. Y para que lo diga: todo lo que hacemos es benéfico; donamos todo a:",
-      "Institución de utilidad pública — Krakowskie Hospicjum dla Dzieci im. ks. Józefa Tischnera, KRS 0000203313. Correo: kontakt@hospicjumtischnera.org · Teléfono: +48 12 269 86 20 · IBAN: 98 1240 1444 1111 0010 1566 6214 · SWIFT: PKOPPLPW",
+      "Ahora tenemos unos 2500 oyentes en Polonia, y crece — con solo dos canciones, más de 5000 streams. También nos han invitado a ir a cantar.",
+      hospicePledge.es,
     ],
-  },
-  fr: {
-    title: "Pourquoi l’allemand et le polonais ? Nous donnons tout à l’hospice pour enfants de Cracovie",
-    excerpt:
-      "À 13 ans, de Pologne via Friedland. Aujourd’hui des chansons en deux langues — et tous les revenus vont à l’hospice pour enfants de Cracovie.",
-    dateLabel: "juillet 2026",
   },
 };
 
@@ -623,6 +612,7 @@ const STAND_UP: Partial<Record<Locale, BlogText>> = {
 };
 
 export const BLOG_I18N: Record<string, Partial<Record<Locale, BlogText>>> = {
+  [hospiceSlug]: hospiceStory,
   [christmasFilm.slug]: christmasStory,
   "we-are-the-ocean": {
   "en": {
