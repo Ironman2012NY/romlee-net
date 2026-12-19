@@ -18,12 +18,12 @@ function ShareMeta() {
   const language = hospiceLanguage(usePageLocale());
   const story = hospiceStory[language];
   const featured = article || path === "/" || path === "/weihnachten";
-  const image = featured ? base + christmasFilm.cover : SITE.shareImage;
+  const image = featured ? base + christmasFilm.cover : hospice ? base + "/og.jpg" : SITE.shareImage;
   const title = hospice ? `${story.title} | Rom Lee Music` : featured ? `${christmasFilm.title} · ${christmasFilm.version} | Rom Lee Music` : SITE.shareText;
   const description = hospice ? story.excerpt : featured ? christmasFilm.description : SITE.shareText;
   return (
     <>
-      <meta property="og:title" content={title} data-page-card={featured ? "featured" : undefined} />
+      <meta property="og:title" content={title} data-page-card={featured || hospice ? "featured" : undefined} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content={article || hospice ? "article" : "website"} />
       <meta property="og:url" content={base + (hospice ? hospiceUrl(language) : path)} />
