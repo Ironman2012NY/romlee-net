@@ -41,19 +41,19 @@ export const YT_FLOOR = {
  * These period figures must not be used as all-time public channel totals.
  */
 export const YT_STUDIO = {
-  previous: { date: "2026-12-05", subscribers: 737_027 },
-  date: "2026-12-14",
-  periodStart: "2025-12-14",
-  periodEnd: "2026-12-13",
-  subscribers: 763_513,
-  views365: 23_900_000,
-  watchHours: 391_204.5,
-  uniqueViewers: 11_000_000,
-  views48: 224_321,
+  previous: { date: "2026-12-14", subscribers: 763_513 },
+  date: "2026-12-19",
+  periodStart: "2025-12-18",
+  periodEnd: "2026-12-17",
+  subscribers: 795_232,
+  views365: 24_600_000,
+  watchHours: 404_013.5,
+  uniqueViewers: 11_400_000,
+  views48: 411_939,
   top48: [
-    { id: "XxG2R3tZfp8", title: "We Are the Ocean", views: 70_435 },
-    { id: "reT_eWNNjW4", title: "Święta – To my jesteśmy aniołami", views: 51_048 },
-    { id: "-SXlGGOwBUg", title: "Christmas Is for Us All", views: 48_353 },
+    { id: "-SXlGGOwBUg", title: "Christmas Is for Us All", views: 196_597 },
+    { id: "1aqgDEC9t30", title: "Cicha Noc - Silent Night", views: 63_296 },
+    { id: "reT_eWNNjW4", title: "Święta – To my jesteśmy aniołami", views: 58_030 },
   ],
 } as const;
 
