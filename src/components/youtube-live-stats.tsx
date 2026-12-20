@@ -162,7 +162,7 @@ export function YoutubeLiveStats({
             </div>
           </div>
           <div>
-            <p className="text-sm text-muted">{text.recent}</p>
+            <p className="text-sm text-muted">{text.recent} · {calendar.format(new Date(YT_STUDIO.otherMetricsDate))}</p>
             <p className="mt-1 text-[clamp(1.35rem,3vw,2rem)] font-semibold tracking-tight tabular-nums text-fg">
               {number.format(YT_STUDIO.views48)}
             </p>
@@ -170,7 +170,7 @@ export function YoutubeLiveStats({
         </div>
         <details className="mt-1 text-sm">
           <summary className="w-fit cursor-pointer py-2 text-muted hover:text-fg">
-            {copy.mostViewed} · {text.recent}
+            {copy.mostViewed} · {text.recent} · {calendar.format(new Date(YT_STUDIO.otherMetricsDate))}
           </summary>
           <ol className="mt-1 space-y-1">
             {YT_STUDIO.top48.map(({ id, title, views }, index) => (
@@ -188,6 +188,11 @@ export function YoutubeLiveStats({
         </h3>
         <MetricRow items={[
           { value: compact.format(views365), label: text.views },
+        ]} />
+        <h3 className="mt-3 font-sans text-sm font-medium text-muted">
+          {copy.views365} · {period(YT_STUDIO.otherPeriodStart, YT_STUDIO.otherPeriodEnd)}
+        </h3>
+        <MetricRow items={[
           { value: number.format(YT_STUDIO.watchHours), label: text.hours },
           { value: compact.format(YT_STUDIO.uniqueViewers), label: text.viewers },
         ]} />

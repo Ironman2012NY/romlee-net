@@ -42,11 +42,15 @@ export const YT_FLOOR = {
  */
 export const YT_STUDIO = {
   previous: { date: "2026-12-14", subscribers: 763_513 },
-  date: "2026-12-19",
-  periodStart: "2025-12-18",
-  periodEnd: "2026-12-17",
-  subscribers: 795_232,
-  views365: 24_600_000,
+  date: "2026-12-20",
+  periodStart: "2025-12-19",
+  periodEnd: "2026-12-18",
+  subscribers: 801_578,
+  views365: 25_000_000,
+  // Other Studio metrics were last supplied on December 19.
+  otherMetricsDate: "2026-12-19",
+  otherPeriodStart: "2025-12-18",
+  otherPeriodEnd: "2026-12-17",
   watchHours: 404_013.5,
   uniqueViewers: 11_400_000,
   views48: 411_939,
