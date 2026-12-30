@@ -98,7 +98,7 @@ function Home() {
         <YoutubeLiveStats stats={yt} variant="panel" />
       </div>
 
-      <section id="tonight-we-dance" aria-labelledby="tonight-we-dance-title" className="border-t border-border bg-surface">
+      <section id="tonight-we-dance" aria-labelledby="tonight-we-dance-title" className="scroll-mt-40 border-t border-border bg-surface">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12">
           <div>
             <h2 id="tonight-we-dance-title" className="font-display text-4xl leading-tight tracking-tight text-fg sm:text-5xl">Tonight We Dance</h2>
