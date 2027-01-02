@@ -15,22 +15,32 @@ import { videosByViews } from "@/data/youtube-order";
 import { homeCopy } from "@/data/home-copy";
 import { loadYoutubeStats, viewsFor, YT_FLOOR, type YtStats } from "@/lib/youtube";
 import { formatNumber, formatViews } from "@/lib/utils";
-import { ChristmasFeature } from "@/components/christmas-film";
-import { christmasFilm, christmasVideoSchema } from "@/data/christmas-film";
+import { FeaturedVideo } from "@/components/featured-video";
+import { dance } from "@/data/featured-video";
 
 export const Route = createFileRoute("/")({
   // Keep the channel lookup on the server, including client-side navigation.
   loader: async () => ({ yt: await loadYoutubeStats() }),
   staleTime: 60_000,
-  head: () => ({
+  head: ({ loaderData }) => ({
     meta: [
-      { title: "Rom Lee Music | Christmas Is for Us All (Cinematic Version)" },
-      { name: "description", content: christmasFilm.description },
+      { title: "Rom Lee Music | Tonight We Dance" },
+      { name: "description", content: dance.copy.en.lead },
       {
         "script:ld+json": {
           "@context": "https://schema.org",
           "@graph": [
-            christmasVideoSchema,
+            {
+              "@type": "VideoObject",
+              "@id": "https://www.romleemusic.com/#tonight-we-dance",
+              name: dance.title + " · Rom Lee",
+              description: dance.copy.en.lead,
+              thumbnailUrl: "https://www.romleemusic.com/api/yt-thumb/" + dance.id,
+              embedUrl: "https://www.youtube-nocookie.com/embed/" + dance.id,
+              url: "https://www.youtube.com/watch?v=" + dance.id,
+              duration: "PT2M30S",
+              uploadDate: loaderData?.yt?.entries.find((entry: { id: string }) => entry.id === dance.id)?.published || undefined,
+            },
             {
               "@type": "WebSite",
               "@id": "https://www.romleemusic.com/#website",
@@ -68,13 +78,6 @@ const albumCopy = {
   zh: { details: "15首歌曲 · 63分钟 · 2026年11月26日发行", lead: "用英语、德语、波兰语和西班牙语演唱的圣诞歌曲。温暖的抒情曲与舞曲版本，共同传递对和平、幸福与团聚的祝愿。", listen: "收听专辑", videos: "圣诞音乐视频和歌词" },
 };
 
-const danceCopy = {
-  en: { lead: "A new year is a new beginning. Let's leave our worries behind for a moment, celebrate life and dance together towards a better world.", watch: "Watch on YouTube" },
-  de: { lead: "Ein neues Jahr ist ein neuer Anfang. Lassen wir unsere Sorgen für einen Moment hinter uns, feiern wir das Leben und tanzen gemeinsam für eine bessere Welt.", watch: "Auf YouTube ansehen" },
-  pl: { lead: "Nowy rok to nowy początek. Zostawmy na chwilę troski za sobą, świętujmy życie i zatańczmy razem dla lepszego świata.", watch: "Obejrzyj na YouTube" },
-  es: { lead: "Un nuevo año es un nuevo comienzo. Dejemos por un momento atrás nuestras preocupaciones, celebremos la vida y bailemos juntos por un mundo mejor.", watch: "Ver en YouTube" },
-};
-
 function Home() {
   const { yt: initial } = Route.useLoaderData() as { yt: YtStats };
   const yt = useLiveYoutube(initial);
@@ -89,26 +92,13 @@ function Home() {
   const locale = usePageLocale();
   const home = homeCopy(locale);
   const album = albumCopy[locale as keyof typeof albumCopy] ?? albumCopy.en;
-  const dance = danceCopy[locale as keyof typeof danceCopy] ?? danceCopy.en;
 
   return (
     <SiteShell solidHeader>
-      <ChristmasFeature />
+      <FeaturedVideo song={dance} />
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
         <YoutubeLiveStats stats={yt} variant="panel" />
       </div>
-
-      <section id="tonight-we-dance" aria-labelledby="tonight-we-dance-title" className="scroll-mt-40 border-t border-border bg-surface">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12">
-          <div>
-            <h2 id="tonight-we-dance-title" className="font-display text-4xl leading-tight tracking-tight text-fg sm:text-5xl">Tonight We Dance</h2>
-            <p className="mt-2 text-lg text-accent">Rom Lee · Happy New Year 2027</p>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-fg/90">{dance.lead}</p>
-            <a href="https://www.youtube.com/watch?v=1BHcmMpI5nE" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-md bg-fg px-5 py-3 text-sm font-medium text-accent-fg">{dance.watch}<ArrowRight className="size-4" /></a>
-          </div>
-          <YoutubeEmbed videoId="1BHcmMpI5nE" title="Tonight We Dance · Rom Lee" short={false} />
-        </div>
-      </section>
 
       <section className="border-t border-border bg-surface">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 sm:py-16 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12">

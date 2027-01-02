@@ -4,6 +4,7 @@ import { RTL_LOCALES } from "@/lib/locale";
 import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { dance } from "@/data/featured-video";
 import { christmasFilm } from "@/data/christmas-film";
 import { SITE } from "@/data/site";
 import appCss from "../styles.css?url";
@@ -15,12 +16,15 @@ function ShareMeta() {
   const path = useRouterState({ select: (state) => state.location.pathname });
   const article = path === `/blog/${christmasFilm.slug}`;
   const hospice = path === `/blog/${hospiceSlug}`;
-  const language = hospiceLanguage(usePageLocale());
+  const locale = usePageLocale();
+  const language = hospiceLanguage(locale);
+  const home = path === "/";
+  const lead = (dance.copy[locale as keyof typeof dance.copy] ?? dance.copy.en).lead;
   const story = hospiceStory[language];
-  const featured = article || path === "/" || path === "/weihnachten";
-  const image = featured ? base + christmasFilm.cover : hospice ? base + "/og.jpg" : SITE.shareImage;
-  const title = hospice ? `${story.title} | Rom Lee Music` : featured ? `${christmasFilm.title} · ${christmasFilm.version} | Rom Lee Music` : SITE.shareText;
-  const description = hospice ? story.excerpt : featured ? christmasFilm.description : SITE.shareText;
+  const featured = article || home || path === "/weihnachten";
+  const image = home ? base + "/api/yt-thumb/" + dance.id : featured ? base + christmasFilm.cover : hospice ? base + "/og.jpg" : SITE.shareImage;
+  const title = home ? dance.title + " | Rom Lee Music" : hospice ? `${story.title} | Rom Lee Music` : featured ? `${christmasFilm.title} · ${christmasFilm.version} | Rom Lee Music` : SITE.shareText;
+  const description = home ? lead : hospice ? story.excerpt : featured ? christmasFilm.description : SITE.shareText;
   return (
     <>
       <meta property="og:title" content={title} data-page-card={featured || hospice ? "featured" : undefined} />
